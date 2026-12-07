@@ -1,802 +1,2896 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaju Makwana — Flutter &amp; Android Engineer</title>
-    <meta name="description" content="Flutter and Android engineer with 4+ years of experience crafting premium cross-platform mobile apps, AI utilities, and games. Available for work.">
-    <meta property="og:title" content="Vaju Makwana — Flutter &amp; Android Engineer">
-    <meta property="og:description" content="Crafting premium mobile experiences, AI-powered utilities, and engaging games with 4+ years of expertise.">
+    <title>Vaju Makwana — Senior Flutter Developer | Cross-Platform Mobile</title>
+    <meta name="description" content="Vaju Makwana is a Senior Flutter Developer in Jamnagar, Gujarat, India with 5+ years of experience building fast, production-ready Flutter apps, POS systems, payment flows, and real-time hardware integrations.">
+    <meta name="author" content="Vaju Makwana">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vaju Makwana — Senior Flutter Developer">
+    <meta property="og:description" content="I build fast, production-ready Flutter apps: POS systems, payments, and real-time hardware integrations. Have a project in mind? Let's talk.">
+    <meta property="og:url" content="https://vajumakwana16.github.io/">
+    <meta property="og:image" content="https://vajumakwana16.github.io/assets/images/vaju_makwana.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vaju Makwana — Senior Flutter Developer">
+    <meta name="twitter:description" content="I build fast, production-ready Flutter apps: POS systems, payments, and real-time hardware integrations.">
+
     <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+    <!-- Google Fonts: Inter & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Vaju Makwana",
+      "jobTitle": "Senior Flutter Developer",
+      "description": "Senior Flutter Developer with 5+ years of experience specializing in cross-platform mobile apps (Android, iOS, Web, Desktop), clean architecture, payment gateway integrations (Razorpay, Paytm), and thermal printer connectivity.",
+      "url": "https://vajumakwana16.github.io/",
+      "image": "https://vajumakwana16.github.io/assets/images/vaju_makwana.png",
+      "email": "mailto:vajumakwana16@gmail.com",
+      "telephone": "+91-9537962565",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jamnagar",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "B H Gardi College of Engineering & Technology"
+        },
+        {
+          "@type": "EducationalOrganization",
+          "name": "Government Polytechnic Jamnagar"
+        }
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Smart WebTech"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/vaju-makwana",
+        "https://github.com/VajuMakwana16",
+        "https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA"
+      ]
+    }
+    </script>
+
+    <!-- Initialize theme immediately from saved preference or visitor's system preference -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('vm-theme'); } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <style>
+        /* ==========================================================================
+           Design Tokens & Light / Dark Themes
+           ========================================================================== */
+        :root {
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            --font-display: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --accent-start: #667eea;
+            --accent-end: #764ba2;
+            --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-gradient-hover: linear-gradient(135deg, #5a72e5 0%, #6a4194 100%);
+
+            /* Light Theme (Default Variables) */
+            --bg-primary: #f8faff;
+            --bg-secondary: #ffffff;
+            --bg-subtle: #f1f4fc;
+            --surface-card: #ffffff;
+            --surface-elevated: rgba(255, 255, 255, 0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: rgba(102, 126, 234, 0.14);
+            --border-strong: rgba(102, 126, 234, 0.32);
+            --accent-solid: #5b6ee1;
+            --accent-soft: rgba(102, 126, 234, 0.11);
+            --accent-glow: rgba(102, 126, 234, 0.25);
+            --tag-bg: rgba(102, 126, 234, 0.1);
+            --tag-text: #4c56c0;
+            --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 22px 48px rgba(102, 126, 234, 0.16);
+            --navbar-bg: rgba(248, 250, 255, 0.82);
+            --orb-opacity: 0.16;
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --container-max: 1200px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111625;
+            --bg-subtle: #151c2f;
+            --surface-card: #13192a;
+            --surface-elevated: rgba(19, 25, 42, 0.88);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(102, 126, 234, 0.48);
+            --accent-solid: #8498ff;
+            --accent-soft: rgba(102, 126, 234, 0.16);
+            --accent-glow: rgba(118, 75, 162, 0.38);
+            --tag-bg: rgba(102, 126, 234, 0.16);
+            --tag-text: #c3cfff;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.36);
+            --shadow-hover: 0 24px 54px rgba(102, 126, 234, 0.22);
+            --navbar-bg: rgba(11, 15, 25, 0.82);
+            --orb-opacity: 0.22;
+        }
+
+        /* ==========================================================================
+           Base & Reset
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* Accessible Keyboard Focus */
+        :focus-visible {
+            outline: 3px solid var(--accent-solid);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* Skip to Main Content Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            z-index: 2000;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==========================================================================
+           Buttons
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.82rem 1.55rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 10px 24px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: var(--surface-card);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-solid);
+            background: var(--accent-soft);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-solid);
+            background: var(--accent-soft);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.55rem 1.15rem;
+            font-size: 0.88rem;
+        }
+
+        /* ==========================================================================
+           Sticky Navigation Bar
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            transition: box-shadow 0.25s ease, background-color 0.3s ease;
+        }
+
+        .site-header.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: -0.5px;
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            padding: 0.45rem 0.8rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--accent-soft);
+        }
+
+        .nav-link.active {
+            color: var(--accent-solid);
+            background: var(--accent-soft);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--surface-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-solid);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        [data-theme="dark"] .icon-moon { display: none; }
+        [data-theme="light"] .icon-sun { display: none; }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            display: none;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        .mobile-drawer.open {
+            display: block;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-list a {
+            display: block;
+            padding: 0.65rem 0.9rem;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .mobile-nav-list a:hover,
+        .mobile-nav-list a.active {
+            background: var(--accent-soft);
+            color: var(--accent-solid);
+        }
+
+        .mobile-drawer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .mobile-drawer-actions .btn {
+            flex: 1 1 140px;
+        }
+
+        /* ==========================================================================
+           Sections Shared Layout
+           ========================================================================== */
+        section {
+            padding: 5.5rem 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background-color: var(--bg-subtle);
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin-bottom: 3rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-pill);
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.85rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-strong);
+        }
+
+        /* ==========================================================================
+           1. Hero Section
+           ========================================================================== */
+        .hero {
+            padding: 4.5rem 0 5rem;
+            overflow: hidden;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: var(--orb-opacity);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 460px;
+            height: 460px;
+            background: #667eea;
+            top: -100px;
+            left: -120px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: #764ba2;
+            bottom: -80px;
+            right: -100px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .location-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 3.85rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-role {
+            font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+            font-weight: 600;
+            color: var(--accent-solid);
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.05rem, 1.6vw, 1.18rem);
+            color: var(--text-secondary);
+            max-width: 610px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 2.75rem;
+        }
+
+        /* Hero Portrait Card */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .portrait-card {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            padding: 1rem;
+            border-radius: 28px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .portrait-img-wrap {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: linear-gradient(145deg, rgba(102, 126, 234, 0.18), rgba(118, 75, 162, 0.22));
+        }
+
+        .portrait-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-pill {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface-elevated);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-md);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .floating-pill svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-solid);
+        }
+
+        .pill-top {
+            top: 22px;
+            left: -22px;
+        }
+
+        .pill-bottom {
+            bottom: 24px;
+            right: -18px;
+        }
+
+        /* Hero Stats Row */
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .stat-item {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           2. About Section
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .about-story {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .about-story p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-story p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .chip-link:hover {
+            border-color: var(--accent-solid);
+            background: var(--accent-soft);
+            color: var(--accent-solid);
+        }
+
+        .chip-link svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .love-building-card {
+            padding: 2.25rem;
+        }
+
+        .love-building-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .love-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .love-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+
+        .check-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent-solid);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .check-badge svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ==========================================================================
+           3. Skills Section
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            padding: 1.85rem;
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px var(--accent-glow);
+        }
+
+        .skill-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .skill-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.12rem;
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill {
+            padding: 0.4rem 0.82rem;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--accent-solid);
+            background: var(--accent-soft);
+        }
+
+        /* ==========================================================================
+           4. Experience Timeline
+           ========================================================================== */
+        .timeline {
+            position: relative;
+            max-width: 880px;
+            margin: 0 auto;
+            padding-left: 2.25rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 9px;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2, rgba(118, 75, 162, 0.15));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.25rem;
+            top: 1.65rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            border: 4px solid var(--bg-primary);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .section-alt .timeline-dot {
+            border-color: var(--bg-subtle);
+        }
+
+        .timeline-card {
+            padding: 1.9rem 2.1rem;
+        }
+
+        .timeline-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.28rem;
+        }
+
+        .timeline-period {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: var(--radius-pill);
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            color: var(--accent-solid);
+            font-weight: 600;
+            font-size: 0.96rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.35rem;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .timeline-bullets li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.62em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+        }
+
+        /* ==========================================================================
+           5. Projects Section (Play Store Apps & Games)
+           ========================================================================== */
+        .projects-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .projects-top-bar .section-head {
+            margin-bottom: 0;
+        }
+
+        .filter-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0.35rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+            background: var(--accent-soft);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+
+        .filter-count {
+            font-size: 0.73rem;
+            padding: 1px 7px;
+            border-radius: var(--radius-pill);
+            background: rgba(102, 126, 234, 0.14);
+        }
+
+        .filter-btn.active .filter-count {
+            background: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .project-card.is-hidden {
+            display: none;
+        }
+
+        .project-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            width: 100%;
+            overflow: hidden;
+            background: #0d1220;
+        }
+
+        .project-media > img.project-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-media > img.project-banner {
+            transform: scale(1.05);
+        }
+
+        /* Fanned 3-Screen Official Play Store Gallery */
+        .project-media.playstore-gallery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-media.playstore-gallery .gallery-bg {
+            position: absolute;
+            inset: -12px;
+            width: calc(100% + 24px);
+            height: calc(100% + 24px);
+            object-fit: cover;
+            filter: blur(18px) brightness(0.48) saturate(1.25);
+            transform: scale(1.08);
+            z-index: 0;
+        }
+
+        .gallery-screens {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 86%;
+            width: 100%;
+            padding: 0 12px;
+        }
+
+        .gallery-screen {
+            height: 100%;
+            width: auto;
+            max-width: 38%;
+            object-fit: cover;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-screen.screen-left {
+            transform: translateX(14px) scale(0.88) rotate(-5deg);
+            opacity: 0.93;
+        }
+
+        .gallery-screen.screen-center {
+            z-index: 2;
+            transform: scale(1.02);
+        }
+
+        .gallery-screen.screen-right {
+            transform: translateX(-14px) scale(0.88) rotate(5deg);
+            opacity: 0.93;
+        }
+
+        .project-card:hover .gallery-screen.screen-left {
+            transform: translateX(6px) scale(0.92) rotate(-7deg);
+        }
+
+        .project-card:hover .gallery-screen.screen-center {
+            transform: translateY(-4px) scale(1.06);
+        }
+
+        .project-card:hover .gallery-screen.screen-right {
+            transform: translateX(-6px) scale(0.92) rotate(7deg);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            padding: 0.3rem 0.78rem;
+            border-radius: var(--radius-pill);
+            background: rgba(15, 23, 42, 0.8);
+            color: #ffffff;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .project-badge.featured {
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.45);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-tag {
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.22rem 0.65rem;
+            border-radius: var(--radius-pill);
+            background: var(--tag-bg);
+            color: var(--tag-text);
+        }
+
+        .project-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            line-height: 1.3;
+            margin-bottom: 0.55rem;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 0.91rem;
+            margin-bottom: 1.3rem;
+            flex: 1;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        .project-metric strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--accent-solid);
+            line-height: 1.15;
+        }
+
+        .project-metric span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .play-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 11px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .play-link:hover {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+
+        .play-link svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .projects-more {
+            text-align: center;
+            margin-top: 2.75rem;
+        }
+
+        /* ==========================================================================
+           6. Achievements & 7. Education
+           ========================================================================== */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            padding: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 10px 22px var(--accent-glow);
+        }
+
+        .info-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .info-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-sub {
+            color: var(--accent-solid);
+            font-weight: 600;
+            font-size: 0.93rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .info-body p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .meta-pill {
+            font-size: 0.79rem;
+            font-weight: 600;
+            padding: 0.28rem 0.75rem;
+            border-radius: var(--radius-pill);
+            background: var(--tag-bg);
+            color: var(--tag-text);
+        }
+
+        /* ==========================================================================
+           8. Let's Work Together Section
+           ========================================================================== */
+        .collab-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.09) 0%, rgba(118, 75, 162, 0.11) 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 28px;
+            padding: 3.25rem 2.5rem;
+        }
+
+        .collab-head {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .collab-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .collab-card {
+            padding: 1.75rem;
+        }
+
+        .collab-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent-solid);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .collab-card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .collab-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .collab-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .collab-cta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        /* ==========================================================================
+           9. Contact ("Let's Talk") Section
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 1.75rem;
+        }
+
+        .channel-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .channel-card:hover {
+            transform: translateX(4px);
+            border-color: var(--accent-solid);
+            box-shadow: var(--shadow-md);
+        }
+
+        .channel-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent-solid);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .channel-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .channel-card strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .channel-card span {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            word-break: break-all;
+        }
+
+        .contact-form-card {
+            padding: 2.25rem;
+        }
+
+        .form-field {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-solid);
+            background: var(--surface-card);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .form-status {
+            margin-top: 0.9rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #10b981;
+            min-height: 1.3em;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           10. Footer
+           ========================================================================== */
+        .site-footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 2.25rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .footer-care {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        /* ==========================================================================
+           Scroll Reveal Animations (respecting prefers-reduced-motion)
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        /* ==========================================================================
+           Responsive Breakpoints
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.75rem;
+            }
+            .hero-tagline {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .skills-grid,
+            .projects-grid,
+            .collab-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .nav-links,
+            .nav-actions .nav-desktop-btn {
+                display: none;
+            }
+            .hamburger {
+                display: inline-flex;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .two-col-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 4rem 0;
+            }
+            .skills-grid,
+            .projects-grid,
+            .collab-cards,
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .collab-box {
+                padding: 2.25rem 1.35rem;
+            }
+            .pill-top {
+                left: 8px;
+            }
+            .pill-bottom {
+                right: 8px;
+            }
+            .filter-bar {
+                border-radius: 16px;
+                width: 100%;
+            }
+            .filter-btn {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- Scroll Progress -->
-<div class="scroll-progress" id="scroll-progress"></div>
+<!-- ==========================================================================
+     Sticky Navbar
+     ========================================================================== -->
+<header class="site-header" id="site-header">
+    <div class="container nav-inner">
+        <a href="#hero" class="brand" aria-label="Vaju Makwana Home">
+            <span class="brand-mark" aria-hidden="true">VM</span>
+            <span>Vaju Makwana</span>
+        </a>
 
-<!-- Navigation -->
-<nav class="navbar" id="navbar">
-    <a href="#home" class="nav-logo" aria-label="Vaju Makwana Home">
-        <img src="assets/images/logo.png" alt="VM Logo">
-        <span class="nav-logo-text">VM</span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#projects" class="nav-link">Work</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle-btn magnetic" aria-label="Toggle Theme">
-            <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-            <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <a href="Vaju_Makwana_Resume.pdf" download class="btn-ghost magnetic">Resume ↓</a>
-        <a href="mailto:vajumakwana16@gmail.com" class="btn-primary magnetic">Hire Me</a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
-</nav>
+        <nav aria-label="Primary navigation">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#collaborate" class="nav-link">Collaborate</a></li>
+            </ul>
+        </nav>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobile-menu">
-    <ul>
-        <li><a href="#home" class="mobile-link">Home</a></li>
-        <li><a href="#about" class="mobile-link">About</a></li>
-        <li><a href="#projects" class="mobile-link">Work</a></li>
-        <li><a href="#skills" class="mobile-link">Skills</a></li>
-        <li><a href="#experience" class="mobile-link">Experience</a></li>
-        <li><a href="#contact" class="mobile-link">Contact</a></li>
-    </ul>
-    <div class="mobile-menu-actions">
-        <a href="Vaju_Makwana_Resume.pdf" download class="btn-ghost">Resume ↓</a>
-        <a href="mailto:vajumakwana16@gmail.com" class="btn-primary">Hire Me</a>
-    </div>
-</div>
+        <div class="nav-actions">
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+                <!-- Sun SVG -->
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <!-- Moon SVG -->
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
 
-<!-- Hero Section -->
-<section class="hero" id="home">
-    <canvas class="hero-canvas" id="hero-canvas"></canvas>
-    <div class="aurora"></div>
-    <div class="aurora aurora-secondary"></div>
-    <div class="mouse-glow" id="mouse-glow"></div>
-
-    <div class="hero-content">
-        <div class="hero-left reveal-left">
-            <div class="available-badge">
-                <span class="pulse-dot"></span>
-                <span>Available for Freelance &amp; Full-Time Roles</span>
-            </div>
-            <h1 class="hero-title">
-                <span class="hero-line">FLUTTER</span>
-                <span class="hero-line">&amp; <span class="gradient-text">ANDROID</span></span>
-                <span class="hero-line">ENGINEER</span>
-            </h1>
-            <p class="hero-sub">
-                Crafting premium mobile experiences with 4+ years of expertise. Specializing in high-performance cross-platform apps, AI utilities, and engaging games that users love.
-            </p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn-primary magnetic">View Work →</a>
-                <a href="#contact" class="btn-ghost magnetic">Contact Me</a>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat"><strong>4+</strong><span>Years Exp.</span></div>
-                <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><strong>15+</strong><span>Apps Shipped</span></div>
-                <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><strong>4.7★</strong><span>Store Rating</span></div>
-            </div>
-        </div>
-        <div class="hero-right reveal-right">
-            <div class="portrait-frame">
-                <div class="portrait-glow"></div>
-                <img src="assets/images/vaju_makwana.png" alt="Vaju Makwana" class="portrait-img">
-                <div class="portrait-badge">
-                    <span>Flutter</span>
-                    <span>Expert</span>
-                </div>
-                <div class="floating-chip chip-1">🚀 BLoC / Provider</div>
-                <div class="floating-chip chip-2">⚡ Firebase</div>
-                <div class="floating-chip chip-3">🎯 Clean Code</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- About Section -->
-<section class="section" id="about">
-    <div class="container">
-        <div class="section-header reveal-up">
-            <span class="section-label">WHO AM I</span>
-            <h2 class="section-title">A developer building for the <span class="gradient-text">future</span> of mobile.</h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-bio reveal-left">
-                <p>I specialize in <strong>clean architecture</strong>, scalable state management (BLoC / Provider), Firebase integration, and API-driven mobile engineering. My goal is to craft products that combine fluid 60fps performance, thoughtful UI design, and rock-solid reliability.</p>
-                <p>Over the past 4+ years, I've shipped production apps across international POS systems, AI-powered photo and finance tools, everyday productivity utilities, and multiplayer &amp; puzzle games — published on Google Play and the App Store.</p>
-                <div class="about-links">
-                    <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
-                        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                        Google Play
-                    </a>
-                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        GitHub
-                    </a>
-                    <a href="mailto:vajumakwana16@gmail.com" class="social-link magnetic">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        Email
-                    </a>
-                </div>
-            </div>
-            <div class="about-cards reveal-right">
-                <div class="stat-card glass-card">
-                    <h3>4+</h3>
-                    <p>Years Experience</p>
-                </div>
-                <div class="stat-card glass-card">
-                    <h3>40%</h3>
-                    <p>Bug Reduction</p>
-                </div>
-                <div class="stat-card glass-card">
-                    <h3>30%</h3>
-                    <p>Performance Boost</p>
-                </div>
-                <div class="stat-card glass-card">
-                    <h3>4.7★</h3>
-                    <p>Store Rating</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Projects Section -->
-<section class="section" id="projects">
-    <div class="container">
-        <div class="projects-header-row reveal-up">
-            <div class="section-header" style="margin-bottom: 0;">
-                <span class="section-label">SELECTED WORKS</span>
-                <h2 class="section-title">Digital <span class="gradient-text">Products</span></h2>
-                <p class="section-subtitle">Live applications and games published on Google Play — engineered with Flutter, native Android, and on-device AI.</p>
-            </div>
-            <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">9</span></button>
-                <button class="filter-btn" data-filter="ai-productivity" role="tab" aria-selected="false">AI &amp; Productivity <span class="filter-count">3</span></button>
-                <button class="filter-btn" data-filter="utilities" role="tab" aria-selected="false">Utilities <span class="filter-count">3</span></button>
-                <button class="filter-btn" data-filter="games" role="tab" aria-selected="false">Games <span class="filter-count">3</span></button>
-            </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-            <!-- 1. AudioConnect -->
-            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="0">
-                <div class="project-img-wrap">
-                    <img src="assets/images/audioconnect_mockup.png" alt="AudioConnect – PC Audio Bridge" loading="lazy">
-                    <span class="project-badge">&lt;50ms Latency</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">UTILITY</span>
-                        <span class="tag">NETWORKING</span>
-                        <span class="tag">WI-FI</span>
-                    </div>
-                    <h3>AudioConnect – PC Audio Bridge</h3>
-                    <p>Turns your Android device into a wireless PC speaker or microphone over local Wi-Fi using custom low-latency audio streaming for gaming, calls, and media.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">&lt;50ms</span>
-                            <span class="metric-label">Sync</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 2. BudgetBuddy -->
-            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="60">
-                <div class="project-img-wrap">
-                    <img src="assets/images/budgetbhaiya_mockup.png" alt="BudgetBuddy: AI Budget Tracker" loading="lazy">
-                    <span class="project-badge">AI Finance</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">FINANCE</span>
-                        <span class="tag">AI</span>
-                        <span class="tag">FLUTTER</span>
-                    </div>
-                    <h3>BudgetBuddy: AI Budget Tracker</h3>
-                    <p>AI-powered expense tracker and budget planner that helps you monitor daily spending, categorize transactions automatically, and reach savings goals effortlessly.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">AI</span>
-                            <span class="metric-label">Smart Budget</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 3. PixClear -->
-            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="120">
-                <div class="project-img-wrap">
-                    <img src="assets/images/pixclear_mockup.png" alt="PixClear – AI Photo Enhancer" loading="lazy">
-                    <span class="project-badge">On-Device AI</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">AI</span>
-                        <span class="tag">FLUTTER</span>
-                        <span class="tag">PHOTOGRAPHY</span>
-                    </div>
-                    <h3>PixClear – AI Photo Enhancer</h3>
-                    <p>Uses on-device deep learning models to upscale, de-blur, and restore old or low-resolution photos — sharpening fine details and removing noise in seconds.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">HD</span>
-                            <span class="metric-label">Upscaling</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 4. Tile Crush (NEW) -->
-            <article class="project-card glass-card reveal-up" data-category="games" data-delay="0">
-                <div class="project-img-wrap playstore-gallery">
-                    <img src="assets/images/tile_crush_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
-                    <div class="gallery-screens">
-                        <img src="assets/images/tile_crush_ss2.webp" alt="Tile Crush gameplay" class="gallery-screen screen-left" loading="lazy">
-                        <img src="assets/images/tile_crush_ss1.webp" alt="Tile Crush: Mahjong Tile Puzzle" class="gallery-screen screen-center" loading="lazy">
-                        <img src="assets/images/tile_crush_ss3.webp" alt="Tile Crush levels" class="gallery-screen screen-right" loading="lazy">
-                    </div>
-                    <span class="project-badge badge-new">4.8★ Rated · New</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.crush_tile" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">PUZZLE</span>
-                        <span class="tag">MAHJONG</span>
-                        <span class="tag">OFFLINE</span>
-                    </div>
-                    <h3>Tile Crush: Mahjong Tile Puzzle</h3>
-                    <p>A relaxing offline match-3 Mahjong tile puzzle with tactile animations, handcrafted boards, and zero timer pressure for pure brain-teasing fun.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">4.8★</span>
-                            <span class="metric-label">Rating</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.crush_tile" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 5. Ludo Play (NEW) -->
-            <article class="project-card glass-card reveal-up" data-category="games" data-delay="60">
-                <div class="project-img-wrap playstore-gallery">
-                    <img src="assets/images/ludo_play_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
-                    <div class="gallery-screens">
-                        <img src="assets/images/ludo_play_ss2.webp" alt="Ludo Play board" class="gallery-screen screen-left" loading="lazy">
-                        <img src="assets/images/ludo_play_ss1.webp" alt="Ludo Play: Online Board Game" class="gallery-screen screen-center" loading="lazy">
-                        <img src="assets/images/ludo_play_ss3.webp" alt="Ludo Play multiplayer" class="gallery-screen screen-right" loading="lazy">
-                    </div>
-                    <span class="project-badge badge-new">Multiplayer · New</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ludo" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">BOARD GAME</span>
-                        <span class="tag">MULTIPLAYER</span>
-                        <span class="tag">ONLINE</span>
-                    </div>
-                    <h3>Ludo Play: Online Board Game</h3>
-                    <p>Play classic Ludo online with friends, family, or smart AI opponents. Features real-time multiplayer rooms, smooth dice physics, and crisp modern visuals.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">Live</span>
-                            <span class="metric-label">Online &amp; AI</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ludo" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 6. Arrow Puzzle (NEW) -->
-            <article class="project-card glass-card reveal-up" data-category="games" data-delay="120">
-                <div class="project-img-wrap playstore-gallery">
-                    <img src="assets/images/arrow_puzzle_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
-                    <div class="gallery-screens">
-                        <img src="assets/images/arrow_puzzle_ss2.webp" alt="Arrow Puzzle gameplay" class="gallery-screen screen-left" loading="lazy">
-                        <img src="assets/images/arrow_puzzle_ss1.webp" alt="Arrow Puzzle: Tap Away Escape" class="gallery-screen screen-center" loading="lazy">
-                        <img src="assets/images/arrow_puzzle_ss3.webp" alt="Arrow Puzzle levels" class="gallery-screen screen-right" loading="lazy">
-                    </div>
-                    <span class="project-badge badge-new">Logic Puzzle · New</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.arrowescape.arrow_puzzle" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">LOGIC</span>
-                        <span class="tag">PUZZLE</span>
-                        <span class="tag">CASUAL</span>
-                    </div>
-                    <h3>Arrow Puzzle: Tap Away Escape</h3>
-                    <p>Tap away directional arrows in the right sequence to untangle intricate mazes and escape. A minimalist logic brain teaser with progressively challenging levels.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">Logic</span>
-                            <span class="metric-label">Brain Teaser</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.arrowescape.arrow_puzzle" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 7. PDF Tools -->
-            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="0">
-                <div class="project-img-wrap">
-                    <img src="assets/images/pdf_tools_mockup.png" alt="PDF Tools: Merge & Split PDF" loading="lazy">
-                    <span class="project-badge">100% Offline</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">UTILITY</span>
-                        <span class="tag">FLUTTER</span>
-                        <span class="tag">OFFLINE</span>
-                    </div>
-                    <h3>PDF Tools: Merge &amp; Split PDF</h3>
-                    <p>All-in-one document utility to view, merge, split, compress, and encrypt PDF files directly on-device with fast native rendering and zero cloud dependency.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">PDF</span>
-                            <span class="metric-label">Suite</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 8. FocusX -->
-            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="60">
-                <div class="project-img-wrap">
-                    <img src="assets/images/focusx_mockup.png" alt="FocusX: Habit, Task & Focus" loading="lazy">
-                    <span class="project-badge">Productivity</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.focusx" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">PRODUCTIVITY</span>
-                        <span class="tag">HABITS</span>
-                        <span class="tag">FLUTTER</span>
-                    </div>
-                    <h3>FocusX: Habit, Task &amp; Focus</h3>
-                    <p>Minimalist habit tracker, task manager, and Pomodoro focus timer with interactive analytics to eliminate distractions and build consistent daily routines.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">Deep</span>
-                            <span class="metric-label">Focus</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.focusx" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- 9. QR Scanner -->
-            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="120">
-                <div class="project-img-wrap">
-                    <img src="assets/images/qrscanner_mockup.png" alt="QR Scanner & Barcode Reader" loading="lazy">
-                    <span class="project-badge">Instant Scan</span>
-                    <div class="project-overlay">
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">UTILITY</span>
-                        <span class="tag">FLUTTER</span>
-                        <span class="tag">TOOLS</span>
-                    </div>
-                    <h3>QR Scanner &amp; Barcode Reader</h3>
-                    <p>Blazing-fast scanner supporting all major 1D &amp; 2D barcode formats, paired with a custom styled QR code generator, scan history, and batch export.</p>
-                    <div class="project-footer">
-                        <div class="project-metric">
-                            <span class="metric-value">Fast</span>
-                            <span class="metric-label">Scan &amp; Make</span>
-                        </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" rel="noopener noreferrer" class="playstore-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
-                            <div class="playstore-text">
-                                <span class="playstore-sub">GET IT ON</span>
-                                <span class="playstore-title">Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="projects-cta reveal-up">
-            <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="btn-ghost magnetic">
-                Explore Full Google Play Developer Profile ↗
+            <a href="resume.pdf" download="Vaju_Makwana_Resume.pdf" class="btn btn-ghost btn-sm nav-desktop-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume
             </a>
+
+            <a href="#contact" class="btn btn-primary btn-sm nav-desktop-btn">Let's Talk</a>
+
+            <button type="button" class="icon-btn hamburger" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg id="hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </div>
-</section>
 
-<!-- Skills Section -->
-<section class="section" id="skills">
-    <div class="container">
-        <div class="section-header reveal-up">
-            <span class="section-label">EXPERTISE</span>
-            <h2 class="section-title">Technical <span class="gradient-text">Arsenal</span></h2>
-        </div>
-        <div class="skills-categories reveal-up">
-            <div class="skill-category glass-card">
-                <div class="skill-cat-icon">📱</div>
-                <h3>Mobile</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">Flutter</span>
-                    <span class="skill-pill">Dart</span>
-                    <span class="skill-pill">Android (Java)</span>
-                    <span class="skill-pill">BLoC</span>
-                    <span class="skill-pill">Provider</span>
-                    <span class="skill-pill">Material UI</span>
-                </div>
-            </div>
-            <div class="skill-category glass-card">
-                <div class="skill-cat-icon">🔥</div>
-                <h3>Backend &amp; Cloud</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">Firebase</span>
-                    <span class="skill-pill">Firestore</span>
-                    <span class="skill-pill">REST APIs</span>
-                    <span class="skill-pill">PHP</span>
-                    <span class="skill-pill">MySQL</span>
-                    <span class="skill-pill">Node.js</span>
-                </div>
-            </div>
-            <div class="skill-category glass-card">
-                <div class="skill-cat-icon">🛠️</div>
-                <h3>Tools &amp; DevOps</h3>
-                <div class="skill-list">
-                    <span class="skill-pill">Git</span>
-                    <span class="skill-pill">Postman</span>
-                    <span class="skill-pill">Play Console</span>
-                    <span class="skill-pill">App Store Connect</span>
-                    <span class="skill-pill">CI/CD</span>
-                    <span class="skill-pill">Figma</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Marquee -->
-        <div class="marquee-wrapper reveal-up">
-            <div class="marquee-track">
-                <div class="marquee-content">
-                    <span>Flutter</span><span>•</span>
-                    <span>Dart</span><span>•</span>
-                    <span>Android</span><span>•</span>
-                    <span>Firebase</span><span>•</span>
-                    <span>BLoC</span><span>•</span>
-                    <span>Provider</span><span>•</span>
-                    <span>REST API</span><span>•</span>
-                    <span>Java</span><span>•</span>
-                    <span>Git</span><span>•</span>
-                    <span>MySQL</span><span>•</span>
-                    <span>Node.js</span><span>•</span>
-                    <span>PHP</span><span>•</span>
-                    <!-- Duplicate for seamless loop -->
-                    <span>Flutter</span><span>•</span>
-                    <span>Dart</span><span>•</span>
-                    <span>Android</span><span>•</span>
-                    <span>Firebase</span><span>•</span>
-                    <span>BLoC</span><span>•</span>
-                    <span>Provider</span><span>•</span>
-                    <span>REST API</span><span>•</span>
-                    <span>Java</span><span>•</span>
-                    <span>Git</span><span>•</span>
-                    <span>MySQL</span><span>•</span>
-                    <span>Node.js</span><span>•</span>
-                    <span>PHP</span><span>•</span>
-                </div>
-            </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <ul class="mobile-nav-list">
+            <li><a href="#about" class="mobile-nav-link">About</a></li>
+            <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+            <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+            <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+            <li><a href="#achievements" class="mobile-nav-link">Achievements</a></li>
+            <li><a href="#education" class="mobile-nav-link">Education</a></li>
+            <li><a href="#collaborate" class="mobile-nav-link">Let's Work Together</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+            <a href="resume.pdf" download="Vaju_Makwana_Resume.pdf" class="btn btn-secondary btn-sm">Download Resume</a>
+            <a href="#contact" class="btn btn-primary btn-sm mobile-nav-link">Let's Talk</a>
         </div>
     </div>
-</section>
+</header>
 
-<!-- Experience Section -->
-<section class="section" id="experience">
-    <div class="container">
-        <div class="section-header reveal-up">
-            <span class="section-label">JOURNEY</span>
-            <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item reveal-left" data-delay="0">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card glass-card">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">July 2022 — Present</span>
-                        <span class="timeline-badge current">Current</span>
+<main id="main-content">
+
+    <!-- ==========================================================================
+         1. Hero Section
+         ========================================================================== -->
+    <section class="hero" id="hero">
+        <div class="ambient-orb orb-1" aria-hidden="true"></div>
+        <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="location-pill">
+                        <span class="location-dot" aria-hidden="true"></span>
+                        <span>Jamnagar, Gujarat, India · Always happy to connect</span>
                     </div>
-                    <h3>Flutter Developer</h3>
-                    <p class="timeline-company">Smart Webtech, Jamnagar · Full-time</p>
-                    <ul class="timeline-points">
-                        <li>Reduced app bugs by <strong>40%</strong> through systematic code refactoring.</li>
-                        <li>Improved performance by <strong>30%</strong> via widget optimization and lazy loading.</li>
-                        <li>Mentored junior developers and led multiple feature releases.</li>
-                        <li>Architected POS system used in international restaurant chains.</li>
+
+                    <h1 class="hero-name">Hi, I'm <span class="gradient-text">Vaju Makwana</span></h1>
+                    <p class="hero-role">Senior Flutter Developer | Cross-Platform Mobile (Android, iOS, Web, Desktop)</p>
+                    <p class="hero-tagline">
+                        I build fast, production-ready Flutter apps: POS systems, payments, and real-time hardware integrations.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            View Projects
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Let's Build Something Together</a>
+                        <a href="resume.pdf" download="Vaju_Makwana_Resume.pdf" class="btn btn-ghost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download Resume
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="portrait-card">
+                        <div class="portrait-img-wrap">
+                            <img src="assets/images/vaju_makwana.png" alt="Portrait of Vaju Makwana, Senior Flutter Developer">
+                        </div>
+                        <div class="floating-pill pill-top">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>Clean Architecture</span>
+                        </div>
+                        <div class="floating-pill pill-bottom">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            <span>POS &amp; Payments</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Stats Row -->
+            <div class="stats-bar reveal" id="stats-bar" aria-label="Career highlights">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="5" data-suffix="+">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="6" data-suffix="+">6+</div>
+                    <div class="stat-label">Published Apps</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="17" data-suffix="K+">17K+</div>
+                    <div class="stat-label">Downloads</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="40" data-suffix="%">40%</div>
+                    <div class="stat-label">Crash Reduction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. About Section
+         ========================================================================== -->
+    <section class="section-alt" id="about">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">About Me</span>
+                <h2 class="section-title">Building reliable apps with <span class="gradient-text">people who care</span> about craft</h2>
+                <p class="section-desc">Thoughtful architecture, smooth UI, and real-world hardware &amp; payment integrations that work when it counts.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="card about-story reveal">
+                    <div>
+                        <p>
+                            I'm a <strong>Senior Flutter Developer</strong> with <strong>5+ years of experience</strong> and <strong>6+ published apps</strong>. I specialize in cross-platform apps with clean architecture, payment gateway integration (Razorpay, Paytm), and thermal printer connectivity (USB/WiFi/Bluetooth).
+                        </p>
+                        <p>
+                            Whether collaborating with a product team or partnering directly with founders and businesses through freelance projects on Fiverr, I enjoy turning complex ideas into fast, intuitive products across Android, iOS, Web, and Desktop.
+                        </p>
+                    </div>
+
+                    <div class="about-quick-links">
+                        <a href="https://www.linkedin.com/in/vaju-makwana" target="_blank" rel="noopener noreferrer" class="chip-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/VajuMakwana16" target="_blank" rel="noopener noreferrer" class="chip-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="chip-link">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            Google Play
+                        </a>
+                        <a href="mailto:vajumakwana16@gmail.com" class="chip-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            Say hello
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card love-building-card reveal">
+                    <h3>What I love building</h3>
+                    <ul class="love-list">
+                        <li>
+                            <span class="check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span><strong>Cross-platform apps</strong> — Polished Flutter experiences across Android, iOS, Web, and Windows from one clean codebase.</span>
+                        </li>
+                        <li>
+                            <span class="check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span><strong>POS &amp; hardware integrations</strong> — Reliable ESC/POS thermal receipt printing and device connectivity over USB, Wi-Fi/LAN, and Bluetooth.</span>
+                        </li>
+                        <li>
+                            <span class="check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span><strong>Payment flows</strong> — Smooth, resilient Razorpay and Paytm checkout journeys built for real production edge cases.</span>
+                        </li>
+                        <li>
+                            <span class="check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span><strong>Performance tuning</strong> — Profiling rebuilds, lazy loading, and memory optimization to keep apps crisp at 60fps+.</span>
+                        </li>
+                        <li>
+                            <span class="check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span><strong>Rescuing or refactoring existing Flutter apps</strong> — Untangling technical debt, stabilizing crashes, and getting half-built apps ready for launch.</span>
+                        </li>
                     </ul>
-                    <div class="timeline-tags">
-                        <span class="tag">Flutter</span>
-                        <span class="tag">Dart</span>
-                        <span class="tag">BLoC</span>
-                        <span class="tag">Firebase</span>
-                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="timeline-item reveal-left" data-delay="150">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card glass-card">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">April 2022 — July 2022</span>
-                    </div>
-                    <h3>Android Developer</h3>
-                    <p class="timeline-company">Smart Webtech · On-site</p>
-                    <ul class="timeline-points">
-                        <li>Developed native Android apps using Java (MVC).</li>
-                        <li>Fixed critical payment gateway issues, improving transaction success rates.</li>
-                    </ul>
-                    <div class="timeline-tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Android</span>
-                        <span class="tag">MVC</span>
-                    </div>
-                </div>
+    <!-- ==========================================================================
+         3. Skills Section
+         ========================================================================== -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Skills &amp; Stack</span>
+                <h2 class="section-title">Tools I use to ship <span class="gradient-text">production apps</span></h2>
+                <p class="section-desc">From mobile architecture and cloud APIs to payment SDKs and low-level ESC/POS hardware protocols.</p>
             </div>
 
-            <div class="timeline-item reveal-left" data-delay="300">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card glass-card">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">Dec 2021 — April 2022</span>
+            <div class="skills-grid">
+                <!-- Languages -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Languages</h3>
                     </div>
-                    <h3>PHP Developer</h3>
-                    <p class="timeline-company">Smart Webtech · On-site</p>
-                    <ul class="timeline-points">
-                        <li>Web development using PHP, Ajax, jQuery, and MySQL.</li>
-                        <li>Focused on creating scalable RESTful APIs.</li>
-                    </ul>
-                    <div class="timeline-tags">
-                        <span class="tag">PHP</span>
-                        <span class="tag">MySQL</span>
-                        <span class="tag">REST API</span>
+                    <div class="pill-group">
+                        <span class="skill-pill">Dart</span>
+                        <span class="skill-pill">Java</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">PHP</span>
+                        <span class="skill-pill">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Mobile -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Mobile &amp; Cross-Platform</h3>
+                    </div>
+                    <div class="pill-group">
+                        <span class="skill-pill">Flutter (Android, iOS, Web, Windows)</span>
+                        <span class="skill-pill">Native Android</span>
+                        <span class="skill-pill">React Native</span>
+                    </div>
+                </div>
+
+                <!-- Architecture & State -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Architecture &amp; State</h3>
+                    </div>
+                    <div class="pill-group">
+                        <span class="skill-pill">Clean Architecture</span>
+                        <span class="skill-pill">BLoC</span>
+                        <span class="skill-pill">Riverpod</span>
+                        <span class="skill-pill">Provider</span>
+                        <span class="skill-pill">MVC</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <h3>Backend</h3>
+                    </div>
+                    <div class="pill-group">
+                        <span class="skill-pill">Firebase</span>
+                        <span class="skill-pill">REST APIs</span>
+                        <span class="skill-pill">MySQL</span>
+                        <span class="skill-pill">Node.js</span>
+                        <span class="skill-pill">PHP</span>
+                    </div>
+                </div>
+
+                <!-- Specialized -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </div>
+                        <h3>Specialized</h3>
+                    </div>
+                    <div class="pill-group">
+                        <span class="skill-pill">Payment Gateways (Razorpay, Paytm)</span>
+                        <span class="skill-pill">Thermal Printing (ESC/POS)</span>
+                        <span class="skill-pill">Bluetooth / USB / LAN Integration</span>
+                        <span class="skill-pill">Performance Optimization</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="card skill-card reveal">
+                    <div class="skill-header">
+                        <div class="skill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                        </div>
+                        <h3>Tools &amp; Workflow</h3>
+                    </div>
+                    <div class="pill-group">
+                        <span class="skill-pill">Git</span>
+                        <span class="skill-pill">GitHub</span>
+                        <span class="skill-pill">Android Studio</span>
+                        <span class="skill-pill">VS Code</span>
+                        <span class="skill-pill">Postman</span>
+                        <span class="skill-pill">Agile</span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Testimonials Section -->
-<section class="section" id="testimonials">
-    <div class="container">
-        <div class="section-header reveal-up">
-            <span class="section-label">KIND WORDS</span>
-            <h2 class="section-title">What people <span class="gradient-text">say</span></h2>
-        </div>
-        <div class="testimonials-carousel reveal-up">
-            <div class="testimonials-track" id="testimonials-track">
-                <div class="testimonial-card glass-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p>"Vaju consistently delivered high-quality Flutter code. His understanding of BLoC patterns and Firebase integration is outstanding."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SM</div>
-                        <div>
-                            <strong>Smart Webtech Manager</strong>
-                            <span>Direct Supervisor</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p>"Tile Crush is super relaxing and polished! Smooth animations, no annoying timer pressure, and works great offline. Easily my favorite puzzle game."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">TC</div>
-                        <div>
-                            <strong>Verified Player</strong>
-                            <span>Tile Crush · 4.8★ Google Play</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p>"AudioConnect solved a real problem for me. The Wi-Fi bridge works flawlessly. Low latency and very reliable connection."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">TU</div>
-                        <div>
-                            <strong>Power User</strong>
-                            <span>AudioConnect · Google Play</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- ==========================================================================
+         4. Experience Section
+         ========================================================================== -->
+    <section class="section-alt" id="experience">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Experience</span>
+                <h2 class="section-title">My engineering <span class="gradient-text">journey</span></h2>
+                <p class="section-desc">Growing from web &amp; backend APIs to native Android and leading cross-platform Flutter deliveries.</p>
             </div>
-            <div class="carousel-controls">
-                <button class="carousel-btn" id="prev-btn" aria-label="Previous">←</button>
-                <div class="carousel-dots" id="carousel-dots">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <button class="carousel-btn" id="next-btn" aria-label="Next">→</button>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- Contact Section -->
-<section class="section" id="contact">
-    <div class="container">
-        <div class="contact-wrapper">
-            <div class="contact-left reveal-left">
-                <span class="section-label">GET IN TOUCH</span>
-                <h2 class="section-title">Let's build something <span class="gradient-text">incredible</span></h2>
-                <p>Available for freelance projects, full-time roles, and exciting collaborations. Let's create something amazing together.</p>
-                <div class="contact-info">
-                    <a href="mailto:vajumakwana16@gmail.com" class="contact-item magnetic">
-                        <div class="contact-icon">✉️</div>
-                        <div>
-                            <strong>Email</strong>
-                            <span>vajumakwana16@gmail.com</span>
+            <div class="timeline">
+                <!-- Role 1 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <article class="card timeline-card">
+                        <div class="timeline-top">
+                            <h3>Flutter Developer</h3>
+                            <span class="timeline-period">July 2022 – Present</span>
                         </div>
+                        <p class="timeline-company">Smart WebTech · Jamnagar</p>
+                        <ul class="timeline-bullets">
+                            <li>Shipped <strong>5+ production Flutter apps</strong> for retail and finance clients serving <strong>10,000+ users</strong>.</li>
+                            <li>Reduced crashes by <strong>40%</strong> and improved performance by <strong>30%</strong> through refactoring, widget optimization, and lazy loading.</li>
+                            <li>Integrated thermal printers (<strong>USB / WiFi / Bluetooth</strong>) using ESC/POS protocols for real-time POS billing systems.</li>
+                            <li>Implemented <strong>Razorpay</strong> and <strong>Paytm</strong> payment gateway flows with robust callback and failure recovery.</li>
+                            <li>Built reusable UI component libraries that cut feature development time by <strong>25%</strong>.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <article class="card timeline-card">
+                        <div class="timeline-top">
+                            <h3>Android Developer</h3>
+                            <span class="timeline-period">Apr 2022 – Jul 2022</span>
+                        </div>
+                        <p class="timeline-company">Smart WebTech · Jamnagar</p>
+                        <ul class="timeline-bullets">
+                            <li>Developed native Android applications in <strong>Java</strong> structured with <strong>MVC</strong> architecture and <strong>Firebase</strong>.</li>
+                            <li>Diagnosed and fixed critical production payment bugs, improving checkout stability for end users.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <article class="card timeline-card">
+                        <div class="timeline-top">
+                            <h3>PHP Developer</h3>
+                            <span class="timeline-period">Dec 2021 – Apr 2022</span>
+                        </div>
+                        <p class="timeline-company">Smart WebTech · Jamnagar</p>
+                        <ul class="timeline-bullets">
+                            <li>Built interactive web applications using <strong>PHP, Ajax, jQuery, and Bootstrap</strong>.</li>
+                            <li>Designed REST APIs and optimized <strong>MySQL</strong> database schemas supporting web and mobile clients.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. Projects Section (Tile Crush #1, Ludo Play #2, Arrow Puzzle #3 first!)
+         ========================================================================== -->
+    <section id="projects">
+        <div class="container">
+            <div class="projects-top-bar reveal">
+                <div class="section-head">
+                    <span class="eyebrow">Published Work</span>
+                    <h2 class="section-title">Featured <span class="gradient-text">Apps &amp; Games</span></h2>
+                    <p class="section-desc">Live products published on Google Play — built with Flutter, on-device AI, and low-latency networking.</p>
+                </div>
+
+                <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">9</span></button>
+                    <button type="button" class="filter-btn" data-filter="games" role="tab" aria-selected="false">Games <span class="filter-count">3</span></button>
+                    <button type="button" class="filter-btn" data-filter="ai-productivity" role="tab" aria-selected="false">AI &amp; Productivity <span class="filter-count">3</span></button>
+                    <button type="button" class="filter-btn" data-filter="utilities" role="tab" aria-selected="false">Utilities <span class="filter-count">3</span></button>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+
+                <!-- 1. Tile Crush (Moved to #1) -->
+                <article class="card project-card reveal" data-category="games">
+                    <div class="project-media playstore-gallery">
+                        <img src="assets/images/tile_crush_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
+                        <div class="gallery-screens">
+                            <img src="assets/images/tile_crush_ss2.webp" alt="Tile Crush puzzle board screenshot" class="gallery-screen screen-left" loading="lazy">
+                            <img src="assets/images/tile_crush_ss1.webp" alt="Tile Crush: Mahjong Tile Puzzle main screen" class="gallery-screen screen-center" loading="lazy">
+                            <img src="assets/images/tile_crush_ss3.webp" alt="Tile Crush match gameplay screenshot" class="gallery-screen screen-right" loading="lazy">
+                        </div>
+                        <span class="project-badge featured">4.8★ Rated · New</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Puzzle</span>
+                            <span class="project-tag">Mahjong</span>
+                            <span class="project-tag">Offline</span>
+                        </div>
+                        <h3>Tile Crush: Mahjong Tile Puzzle</h3>
+                        <p>A relaxing offline match-3 Mahjong tile puzzle with tactile animations, handcrafted boards, and zero timer pressure for pure brain-teasing fun.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>4.8 ★</strong>
+                                <span>Play Rating</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.crush_tile" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Ludo Play (Moved to #2) -->
+                <article class="card project-card reveal" data-category="games">
+                    <div class="project-media playstore-gallery">
+                        <img src="assets/images/ludo_play_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
+                        <div class="gallery-screens">
+                            <img src="assets/images/ludo_play_ss2.webp" alt="Ludo Play classic board screenshot" class="gallery-screen screen-left" loading="lazy">
+                            <img src="assets/images/ludo_play_ss1.webp" alt="Ludo Play: Online Board Game home screen" class="gallery-screen screen-center" loading="lazy">
+                            <img src="assets/images/ludo_play_ss3.webp" alt="Ludo Play themes screenshot" class="gallery-screen screen-right" loading="lazy">
+                        </div>
+                        <span class="project-badge featured">Multiplayer · New</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Board Game</span>
+                            <span class="project-tag">Multiplayer</span>
+                            <span class="project-tag">Online</span>
+                        </div>
+                        <h3>Ludo Play: Online Board Game</h3>
+                        <p>Play classic Ludo online with friends, family, or smart AI opponents. Features real-time multiplayer rooms, smooth dice physics, and crisp modern visuals.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>Online &amp; AI</strong>
+                                <span>Real-Time</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.ludo" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Arrow Puzzle (Moved to #3) -->
+                <article class="card project-card reveal" data-category="games">
+                    <div class="project-media playstore-gallery">
+                        <img src="assets/images/arrow_puzzle_ss1.webp" alt="" aria-hidden="true" class="gallery-bg">
+                        <div class="gallery-screens">
+                            <img src="assets/images/arrow_puzzle_ss2.webp" alt="Arrow Puzzle shape collection screenshot" class="gallery-screen screen-left" loading="lazy">
+                            <img src="assets/images/arrow_puzzle_ss1.webp" alt="Arrow Puzzle: Tap Away Escape main screen" class="gallery-screen screen-center" loading="lazy">
+                            <img src="assets/images/arrow_puzzle_ss3.webp" alt="Arrow Puzzle solved level screenshot" class="gallery-screen screen-right" loading="lazy">
+                        </div>
+                        <span class="project-badge featured">Logic Puzzle · New</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Logic</span>
+                            <span class="project-tag">Puzzle</span>
+                            <span class="project-tag">Casual</span>
+                        </div>
+                        <h3>Arrow Puzzle: Tap Away Escape</h3>
+                        <p>Tap away directional arrows in the right sequence to untangle intricate mazes and escape. A minimalist logic brain teaser with progressively challenging levels.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>Brain Teaser</strong>
+                                <span>Logic Maze</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.arrowescape.arrow_puzzle" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. AudioConnect -->
+                <article class="card project-card reveal" data-category="utilities">
+                    <div class="project-media">
+                        <img src="assets/images/audioconnect_mockup.png" alt="AudioConnect – PC Audio Bridge banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">&lt;50ms Latency</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Utility</span>
+                            <span class="project-tag">Networking</span>
+                            <span class="project-tag">Wi-Fi</span>
+                        </div>
+                        <h3>AudioConnect – PC Audio Bridge</h3>
+                        <p>Turns your Android device into a wireless PC speaker or microphone over local Wi-Fi using custom low-latency audio streaming for gaming, calls, and media.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>&lt;50ms</strong>
+                                <span>Audio Sync</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. BudgetBuddy -->
+                <article class="card project-card reveal" data-category="ai-productivity">
+                    <div class="project-media">
+                        <img src="assets/images/budgetbhaiya_mockup.png" alt="BudgetBuddy: AI Budget Tracker banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">AI Finance</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Finance</span>
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Flutter</span>
+                        </div>
+                        <h3>BudgetBuddy: AI Budget Tracker</h3>
+                        <p>AI-powered expense tracker and budget planner that helps you monitor daily spending, categorize transactions automatically, and reach savings goals effortlessly.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>AI Insights</strong>
+                                <span>Smart Budget</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. PixClear -->
+                <article class="card project-card reveal" data-category="ai-productivity">
+                    <div class="project-media">
+                        <img src="assets/images/pixclear_mockup.png" alt="PixClear – AI Photo Enhancer banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">On-Device AI</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Photography</span>
+                        </div>
+                        <h3>PixClear – AI Photo Enhancer</h3>
+                        <p>Uses on-device deep learning models to upscale, de-blur, and restore old or low-resolution photos — sharpening fine details and removing noise in seconds.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>HD Upscale</strong>
+                                <span>Photo Restore</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. PDF Tools -->
+                <article class="card project-card reveal" data-category="utilities">
+                    <div class="project-media">
+                        <img src="assets/images/pdf_tools_mockup.png" alt="PDF Tools: Merge & Split PDF banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">100% Offline</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Utility</span>
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Offline</span>
+                        </div>
+                        <h3>PDF Tools: Merge &amp; Split PDF</h3>
+                        <p>All-in-one document utility to view, merge, split, compress, and encrypt PDF files directly on-device with fast native rendering and zero cloud dependency.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>PDF Suite</strong>
+                                <span>On-Device</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. FocusX -->
+                <article class="card project-card reveal" data-category="ai-productivity">
+                    <div class="project-media">
+                        <img src="assets/images/focusx_mockup.png" alt="FocusX: Habit, Task & Focus banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">Productivity</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Productivity</span>
+                            <span class="project-tag">Habits</span>
+                            <span class="project-tag">Flutter</span>
+                        </div>
+                        <h3>FocusX: Habit, Task &amp; Focus</h3>
+                        <p>Minimalist habit tracker, task manager, and Pomodoro focus timer with interactive analytics to eliminate distractions and build consistent daily routines.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>Deep Focus</strong>
+                                <span>Pomodoro</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.focusx" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. QR Scanner -->
+                <article class="card project-card reveal" data-category="utilities">
+                    <div class="project-media">
+                        <img src="assets/images/qrscanner_mockup.png" alt="QR Scanner & Barcode Reader banner" class="project-banner" loading="lazy">
+                        <span class="project-badge">Instant Scan</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Utility</span>
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Tools</span>
+                        </div>
+                        <h3>QR Scanner &amp; Barcode Reader</h3>
+                        <p>Blazing-fast scanner supporting all major 1D &amp; 2D barcode formats, paired with a custom styled QR code generator, scan history, and batch export.</p>
+                        <div class="project-footer">
+                            <div class="project-metric">
+                                <strong>Fast Scan</strong>
+                                <span>1D &amp; 2D Codes</span>
+                            </div>
+                            <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" rel="noopener noreferrer" class="play-link">
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="projects-more reveal">
+                <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    Explore Developer Page on Google Play
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. Achievements Section
+         ========================================================================== -->
+    <section class="section-alt" id="achievements">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Milestones</span>
+                <h2 class="section-title">Recognition &amp; <span class="gradient-text">Achievements</span></h2>
+                <p class="section-desc">Moments from shipping production apps and collaborating closely with teams and users.</p>
+            </div>
+
+            <div class="two-col-grid">
+                <article class="card info-card reveal">
+                    <div class="info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6"></circle>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                        </svg>
+                    </div>
+                    <div class="info-body">
+                        <h3>Ascending Star Award</h3>
+                        <p class="info-sub">Smart WebTech · 2023</p>
+                        <p>Awarded for engineering ownership, high-quality Flutter architecture, and delivering measurable crash reduction and performance improvements across flagship client apps.</p>
+                    </div>
+                </article>
+
+                <article class="card info-card reveal">
+                    <div class="info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-body">
+                        <h3>6+ Apps Published on Google Play</h3>
+                        <p class="info-sub">17K+ Cumulative Downloads</p>
+                        <p>Independently designed, built, and shipped public apps and casual games spanning AI photo enhancement, personal finance, Wi-Fi audio streaming, document utilities, and puzzle games.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. Education Section
+         ========================================================================== -->
+    <section id="education">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Academic Background</span>
+                <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
+                <p class="section-desc">Strong computer engineering fundamentals built over six years of dedicated study.</p>
+            </div>
+
+            <div class="two-col-grid">
+                <article class="card info-card reveal">
+                    <div class="info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <div class="info-body">
+                        <h3>B.E. in Computer Engineering</h3>
+                        <p class="info-sub">B H Gardi College of Engineering &amp; Technology</p>
+                        <p>Focused on software engineering, data structures, object-oriented design, database systems, and mobile application development.</p>
+                        <div class="meta-pills">
+                            <span class="meta-pill">2021 – 2024</span>
+                            <span class="meta-pill">CGPA: 7.37 / 10</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card info-card reveal">
+                    <div class="info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-body">
+                        <h3>Diploma in Computer Engineering</h3>
+                        <p class="info-sub">Government Polytechnic Jamnagar</p>
+                        <p>Hands-on foundation in programming languages, computer networks, web technologies, and relational databases.</p>
+                        <div class="meta-pills">
+                            <span class="meta-pill">2018 – 2021</span>
+                            <span class="meta-pill">CGPA: 7.43 / 10</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. "Let's Work Together" Section
+         ========================================================================== -->
+    <section class="section-alt" id="collaborate">
+        <div class="container">
+            <div class="collab-box reveal">
+                <div class="collab-head">
+                    <span class="eyebrow">Let's Work Together</span>
+                    <h2 class="section-title">Got an idea? <span class="gradient-text">Let's build it</span></h2>
+                    <p class="section-desc">
+                        Got an app idea, a half-built Flutter project that needs rescuing, or a payment or Firebase integration to sort out? I'd love to hear about it.
+                    </p>
+                </div>
+
+                <div class="collab-cards">
+                    <div class="card collab-card">
+                        <div class="collab-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                            </svg>
+                        </div>
+                        <h3>Build an app from scratch</h3>
+                        <p>Take your concept from wireframe to store launch across Android, iOS, Web, and Desktop with clean, maintainable Flutter code.</p>
+                    </div>
+
+                    <div class="card collab-card">
+                        <div class="collab-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                <path d="M3 3v5h5"></path>
+                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                                <path d="M16 16h5v5"></path>
+                            </svg>
+                        </div>
+                        <h3>Rescue or refactor an existing Flutter app</h3>
+                        <p>Clean up state management, squash stubborn crashes, upgrade outdated packages, and get your stalled build shipping smoothly again.</p>
+                    </div>
+
+                    <div class="card collab-card">
+                        <div class="collab-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                        </div>
+                        <h3>Integrate payments / Firebase / printers</h3>
+                        <p>Plug in Razorpay or Paytm checkouts, Firebase auth &amp; real-time sync, or ESC/POS thermal receipt printers over USB, Wi-Fi, or Bluetooth.</p>
+                    </div>
+                </div>
+
+                <div class="collab-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        Tell me about your idea
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
                     </a>
-                    <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
-                        <div class="contact-icon">▶️</div>
-                        <div>
-                            <strong>Google Play</strong>
-                            <span>Published Android Apps &amp; Games</span>
-                        </div>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
-                        <div class="contact-icon">💼</div>
-                        <div>
-                            <strong>LinkedIn</strong>
-                            <span>vajumakwana16</span>
-                        </div>
-                    </a>
-                    <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
-                        <div class="contact-icon">🐙</div>
-                        <div>
-                            <strong>GitHub</strong>
-                            <span>vajumakwana16</span>
-                        </div>
+                    <a href="#" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                        Find me on Fiverr
                     </a>
                 </div>
             </div>
-            <div class="contact-right reveal-right">
-                <form class="contact-form glass-card" id="contact-form">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. Contact ("Let's Talk") Section
+         ========================================================================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <span class="eyebrow">Say Hello</span>
+                    <h2 class="section-title">Let's <span class="gradient-text">Talk</span></h2>
+                    <p class="section-desc">
+                        Have a project in mind? Say hello and let's build something great. Whether it's a quick integration question or a full cross-platform product, drop a note anytime.
+                    </p>
+
+                    <div class="contact-channels">
+                        <a href="mailto:vajumakwana16@gmail.com" class="channel-card">
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Email</strong>
+                                <span>vajumakwana16@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:+919537962565" class="channel-card">
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Phone</strong>
+                                <span>+91-9537962565</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/vaju-makwana" target="_blank" rel="noopener noreferrer" class="channel-card">
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <span>linkedin.com/in/vaju-makwana</span>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/VajuMakwana16" target="_blank" rel="noopener noreferrer" class="channel-card">
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>GitHub</strong>
+                                <span>github.com/VajuMakwana16</span>
+                            </div>
+                        </a>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <form class="card contact-form-card reveal" id="contact-form">
+                    <div class="form-field">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="name" placeholder="Alex Sharma" required autocomplete="name">
                     </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+
+                    <div class="form-field">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email" name="email" placeholder="alex@example.com" required autocomplete="email">
                     </div>
-                    <button type="submit" class="btn-primary magnetic" style="width:100%">Send Message →</button>
-                    <p class="form-status" id="form-status" aria-live="polite"></p>
+
+                    <div class="form-field">
+                        <label for="contact-message">Tell me about what we're building</label>
+                        <textarea id="contact-message" name="message" rows="5" placeholder="Share a bit about your app idea, timeline, or integration..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Send Message
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Footer -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-logo"><img src="assets/images/logo.png" alt="VM Logo"></div>
-            <p>© <span id="year">2026</span> Vaju Makwana. Crafted with ♥ and Flutter.</p>
-            <div class="footer-links">
-                <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer">Google Play</a>
-                <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="mailto:vajumakwana16@gmail.com">Email</a>
-            </div>
+</main>
+
+<!-- ==========================================================================
+     10. Footer
+     ========================================================================== -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-care">Built with Flutter-level care ✨</p>
+        <p class="footer-copy">© <span id="current-year">2026</span> Vaju Makwana · Jamnagar, Gujarat, India</p>
+        <div class="footer-socials">
+            <a href="mailto:vajumakwana16@gmail.com" class="icon-btn" aria-label="Email Vaju Makwana">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="tel:+919537962565" class="icon-btn" aria-label="Call Vaju Makwana">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/vaju-makwana" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Vaju Makwana on LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/VajuMakwana16" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Vaju Makwana on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
         </div>
     </div>
 </footer>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js"></script>
-<script src="firebase_init.js"></script>
-<script src="script.js"></script>
+<!-- ==========================================================================
+     Self-Contained Vanilla JavaScript
+     ========================================================================== -->
+<script>
+    (function () {
+        'use strict';
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Light / Dark Theme Toggle (defaults to visitor's system preference)
+        const themeToggle = document.getElementById('theme-toggle');
+        const systemMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme') || 'light';
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                try {
+                    localStorage.setItem('vm-theme', next);
+                } catch (e) {}
+            });
+        }
+
+        if (systemMedia && typeof systemMedia.addEventListener === 'function') {
+            systemMedia.addEventListener('change', (e) => {
+                let saved = null;
+                try { saved = localStorage.getItem('vm-theme'); } catch (err) {}
+                if (!saved) {
+                    document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+                }
+            });
+        }
+
+        // 2. Sticky Header Shadow & Active Section Highlighting
+        const header = document.getElementById('site-header');
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-list a');
+
+        function onScroll() {
+            const scrollY = window.scrollY;
+            if (header) {
+                header.classList.toggle('scrolled', scrollY > 16);
+            }
+
+            let activeId = '';
+            sections.forEach((sec) => {
+                const top = sec.offsetTop - 130;
+                const height = sec.offsetHeight;
+                if (scrollY >= top && scrollY < top + height) {
+                    activeId = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach((link) => {
+                const href = link.getAttribute('href');
+                link.classList.toggle('active', Boolean(activeId && href === '#' + activeId));
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 3. Mobile Hamburger Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function setMenuState(open) {
+            if (!menuToggle || !mobileDrawer) return;
+            mobileDrawer.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        }
+
+        if (menuToggle && mobileDrawer) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mobileDrawer.classList.contains('open');
+                setMenuState(!isOpen);
+            });
+
+            mobileLinks.forEach((link) => {
+                link.addEventListener('click', () => setMenuState(false));
+            });
+        }
+
+        // 4. Scroll-Reveal Observer
+        const revealEls = document.querySelectorAll('.reveal');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            revealEls.forEach((el) => el.classList.add('visible'));
+        } else {
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
+        }
+
+        // 5. Animated Hero Stats Count-Up
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        let statsAnimated = false;
+
+        function runStatsCountUp() {
+            if (statsAnimated) return;
+            statsAnimated = true;
+
+            statNumbers.forEach((el) => {
+                const target = parseInt(el.getAttribute('data-target'), 10);
+                const suffix = el.getAttribute('data-suffix') || '';
+
+                if (prefersReducedMotion || isNaN(target)) {
+                    el.textContent = target + suffix;
+                    return;
+                }
+
+                const duration = 1200;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const currentVal = Math.round(eased * target);
+                    el.textContent = currentVal + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        el.textContent = target + suffix;
+                    }
+                }
+
+                el.textContent = '0' + suffix;
+                requestAnimationFrame(tick);
+            });
+        }
+
+        const statsBar = document.getElementById('stats-bar');
+        if (statsBar && 'IntersectionObserver' in window && !prefersReducedMotion) {
+            const statsObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        runStatsCountUp();
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+            statsObserver.observe(statsBar);
+        } else {
+            runStatsCountUp();
+        }
+
+        // 6. Projects Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach((b) => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+
+                projectCards.forEach((card) => {
+                    const category = card.getAttribute('data-category');
+                    const show = filter === 'all' || category === filter;
+                    card.classList.toggle('is-hidden', !show);
+                    if (show) {
+                        card.classList.add('visible');
+                    }
+                });
+            });
+        });
+
+        // 7. Contact Form -> mailto: submission
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = (document.getElementById('contact-name')?.value || '').trim();
+                const email = (document.getElementById('contact-email')?.value || '').trim();
+                const message = (document.getElementById('contact-message')?.value || '').trim();
+
+                const subject = encodeURIComponent('Hello Vaju — Project idea from ' + name);
+                const body = encodeURIComponent(
+                    'Hi Vaju,\n\n' +
+                    message + '\n\n' +
+                    '— ' + name + '\n' +
+                    'Email: ' + email
+                );
+
+                window.location.href = 'mailto:vajumakwana16@gmail.com?subject=' + subject + '&body=' + body;
+
+                if (formStatus) {
+                    formStatus.textContent = "Opening your email app — looking forward to chatting!";
+                }
+                contactForm.reset();
+            });
+        }
+
+        // 8. Current Year in Footer
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+            yearEl.textContent = String(new Date().getFullYear());
+        }
+    })();
+</script>
 </body>
 </html>
