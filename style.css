@@ -740,6 +740,77 @@ body {
     transform: scale(1.06);
 }
 
+/* Official Play Store Screenshot Gallery Frame */
+.project-img-wrap.playstore-gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-img-wrap.playstore-gallery .gallery-bg {
+    position: absolute;
+    inset: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    object-fit: cover;
+    filter: blur(18px) brightness(0.45) saturate(1.25);
+    transform: scale(1.08);
+    z-index: 0;
+}
+
+.project-card:hover .project-img-wrap.playstore-gallery .gallery-bg {
+    transform: scale(1.12);
+}
+
+.gallery-screens {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 86%;
+    width: 100%;
+    padding: 0 12px;
+}
+
+.project-img-wrap.playstore-gallery .gallery-screen {
+    height: 100%;
+    width: auto;
+    max-width: 38%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-img-wrap.playstore-gallery .screen-left {
+    transform: translateX(14px) scale(0.88) rotate(-5deg);
+    opacity: 0.92;
+}
+
+.project-img-wrap.playstore-gallery .screen-center {
+    z-index: 2;
+    transform: scale(1.02);
+}
+
+.project-img-wrap.playstore-gallery .screen-right {
+    transform: translateX(-14px) scale(0.88) rotate(5deg);
+    opacity: 0.92;
+}
+
+.project-card:hover .project-img-wrap.playstore-gallery .screen-left {
+    transform: translateX(6px) scale(0.92) rotate(-7deg);
+}
+
+.project-card:hover .project-img-wrap.playstore-gallery .screen-center {
+    transform: translateY(-4px) scale(1.06);
+}
+
+.project-card:hover .project-img-wrap.playstore-gallery .screen-right {
+    transform: translateX(-6px) scale(0.92) rotate(7deg);
+}
+
 .project-badge {
     position: absolute;
     top: 14px;
