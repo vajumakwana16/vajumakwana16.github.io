@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaju Makwana — Flutter & Android Engineer</title>
-    <meta name="description" content="Flutter and Android engineer with 4+ years of experience crafting premium cross-platform applications. Available for work.">
-    <meta property="og:title" content="Vaju Makwana — Flutter & Android Engineer">
-    <meta property="og:description" content="Crafting premium mobile experiences with 4+ years of expertise.">
+    <title>Vaju Makwana — Flutter &amp; Android Engineer</title>
+    <meta name="description" content="Flutter and Android engineer with 4+ years of experience crafting premium cross-platform mobile apps, AI utilities, and games. Available for work.">
+    <meta property="og:title" content="Vaju Makwana — Flutter &amp; Android Engineer">
+    <meta property="og:description" content="Crafting premium mobile experiences, AI-powered utilities, and engaging games with 4+ years of expertise.">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,7 +24,10 @@
 
 <!-- Navigation -->
 <nav class="navbar" id="navbar">
-    <div class="nav-logo"><img src="assets/images/logo.png" alt="VM Logo"></div>
+    <a href="#home" class="nav-logo" aria-label="Vaju Makwana Home">
+        <img src="assets/images/logo.png" alt="VM Logo">
+        <span class="nav-logo-text">VM</span>
+    </a>
     <ul class="nav-links" id="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
@@ -55,24 +59,32 @@
         <li><a href="#experience" class="mobile-link">Experience</a></li>
         <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
+    <div class="mobile-menu-actions">
+        <a href="Vaju_Makwana_Resume.pdf" download class="btn-ghost">Resume ↓</a>
+        <a href="mailto:vajumakwana16@gmail.com" class="btn-primary">Hire Me</a>
+    </div>
 </div>
 
 <!-- Hero Section -->
 <section class="hero" id="home">
     <canvas class="hero-canvas" id="hero-canvas"></canvas>
     <div class="aurora"></div>
+    <div class="aurora aurora-secondary"></div>
     <div class="mouse-glow" id="mouse-glow"></div>
 
     <div class="hero-content">
         <div class="hero-left reveal-left">
-
+            <div class="available-badge">
+                <span class="pulse-dot"></span>
+                <span>Available for Freelance &amp; Full-Time Roles</span>
+            </div>
             <h1 class="hero-title">
                 <span class="hero-line">FLUTTER</span>
                 <span class="hero-line">&amp; <span class="gradient-text">ANDROID</span></span>
                 <span class="hero-line">ENGINEER</span>
             </h1>
             <p class="hero-sub">
-                Crafting premium mobile experiences with 4+ years of expertise. Specializing in high-performance cross-platform solutions that users love.
+                Crafting premium mobile experiences with 4+ years of expertise. Specializing in high-performance cross-platform apps, AI utilities, and engaging games that users love.
             </p>
             <div class="hero-cta">
                 <a href="#projects" class="btn-primary magnetic">View Work →</a>
@@ -81,9 +93,9 @@
             <div class="hero-stats">
                 <div class="hero-stat"><strong>4+</strong><span>Years Exp.</span></div>
                 <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><strong>10+</strong><span>Apps Built</span></div>
+                <div class="hero-stat"><strong>15+</strong><span>Apps Shipped</span></div>
                 <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><strong>4.6★</strong><span>Store Rating</span></div>
+                <div class="hero-stat"><strong>4.7★</strong><span>Store Rating</span></div>
             </div>
         </div>
         <div class="hero-right reveal-right">
@@ -94,14 +106,12 @@
                     <span>Flutter</span>
                     <span>Expert</span>
                 </div>
-                <div class="floating-chip chip-1">🚀 BLoC/Provider</div>
+                <div class="floating-chip chip-1">🚀 BLoC / Provider</div>
                 <div class="floating-chip chip-2">⚡ Firebase</div>
                 <div class="floating-chip chip-3">🎯 Clean Code</div>
             </div>
         </div>
     </div>
-
-
 </section>
 
 <!-- About Section -->
@@ -113,14 +123,18 @@
         </div>
         <div class="about-grid">
             <div class="about-bio reveal-left">
-                <p>Specialize in <strong>clean architecture</strong>, state management (BLoC/Provider), Firebase integration, and API-driven development. My goal is to craft apps that combine smooth performance, beautiful UI, and solid scalability.</p>
-                <p>I've delivered multiple projects, including POS systems, habit &amp; task management apps, AI-integrated tools, and casual games — published on the Play Store and App Store.</p>
+                <p>I specialize in <strong>clean architecture</strong>, scalable state management (BLoC / Provider), Firebase integration, and API-driven mobile engineering. My goal is to craft products that combine fluid 60fps performance, thoughtful UI design, and rock-solid reliability.</p>
+                <p>Over the past 4+ years, I've shipped production apps across international POS systems, AI-powered photo and finance tools, everyday productivity utilities, and multiplayer &amp; puzzle games — published on Google Play and the App Store.</p>
                 <div class="about-links">
-                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" class="social-link magnetic">
+                    <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
+                        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                        Google Play
+                    </a>
+                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                         LinkedIn
                     </a>
-                    <a href="https://github.com/vajumakwana16" target="_blank" class="social-link magnetic">
+                    <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer" class="social-link magnetic">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                         GitHub
                     </a>
@@ -144,7 +158,7 @@
                     <p>Performance Boost</p>
                 </div>
                 <div class="stat-card glass-card">
-                    <h3>4.6★</h3>
+                    <h3>4.7★</h3>
                     <p>Store Rating</p>
                 </div>
             </div>
@@ -155,260 +169,325 @@
 <!-- Projects Section -->
 <section class="section" id="projects">
     <div class="container">
-        <div class="section-header reveal-up">
-            <span class="section-label">SELECTED WORKS</span>
-            <h2 class="section-title">Digital <span class="gradient-text">Products</span></h2>
+        <div class="projects-header-row reveal-up">
+            <div class="section-header" style="margin-bottom: 0;">
+                <span class="section-label">SELECTED WORKS</span>
+                <h2 class="section-title">Digital <span class="gradient-text">Products</span></h2>
+                <p class="section-subtitle">Live applications and games published on Google Play — engineered with Flutter, native Android, and on-device AI.</p>
+            </div>
+            <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">9</span></button>
+                <button class="filter-btn" data-filter="ai-productivity" role="tab" aria-selected="false">AI &amp; Productivity <span class="filter-count">3</span></button>
+                <button class="filter-btn" data-filter="utilities" role="tab" aria-selected="false">Utilities <span class="filter-count">3</span></button>
+                <button class="filter-btn" data-filter="games" role="tab" aria-selected="false">Games <span class="filter-count">3</span></button>
+            </div>
         </div>
-    </div>
-    <div class="projects-carousel">
-            <div class="carousel-track-wrapper">
-                <div class="carousel-track">
-                    <!-- Slide 1 - AudioConnect -->
-                    <div class="project-card reveal-up" data-delay="0">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/audioconnect_mockup.png" alt="AudioConnect">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect&amp;hl=en_US" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">UTILITY</span>
-                                <span class="tag">NETWORKING</span>
-                                <span class="tag">WI-FI</span>
-                            </div>
-                            <h3>AudioConnect – PC Bridge</h3>
-                            <p>High-performance wireless bridge that transforms your Android device into a PC speaker or microphone. Utilizes custom low-latency protocols over local Wi-Fi to achieve sub-50ms audio sync, perfect for remote listening, gaming, or voice calls.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect&amp;hl=en_US" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">&lt;50ms</span>
-                                <span class="metric-label">Latency</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 2 - BudgetBhaiya -->
-                    <div class="project-card reveal-up" data-delay="100">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/budgetbhaiya_mockup.png" alt="BudgetBhaiya">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">FINANCE</span>
-                                <span class="tag">UTILITY</span>
-                            </div>
-                            <h3>BudgetBhaiya - Expense Manager</h3>
-                            <p>An automated budget manager that scans financial SMS alerts to track household expenditures. Provides instant budget breakdown alerts, monthly reports, and smart category tagging to ensure users stay on top of their financial goals effortlessly.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">Auto</span>
-                                <span class="metric-label">SMS Tracker</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 3 - PixClear -->
-                    <div class="project-card reveal-up" data-delay="200">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/pixclear_mockup.png" alt="PixClear">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer&amp;hl=en_US" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">FLUTTER</span>
-                                <span class="tag">AI</span>
-                                <span class="tag">UTILITY</span>
-                            </div>
-                            <h3>PixClear – AI Photo Enhancer</h3>
-                            <p>An advanced photo enhancement application using on-device deep learning models to upscale, de-blur, and restore old or low-resolution images. Reconstructs fine facial details and removes noise while preserving the original artistic look.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer&amp;hl=en_US" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">AI</span>
-                                <span class="metric-label">Photo Enhancer</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 4 - PDF Tools -->
-                    <div class="project-card reveal-up" data-delay="300">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/pdf_tools_mockup.png" alt="PDF Tools">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools&amp;hl=en_US" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">FLUTTER</span>
-                                <span class="tag">UTILITY</span>
-                            </div>
-                            <h3>PDF Tools</h3>
-                            <p>A comprehensive PDF utility designed for seamless document management. Users can easily view, merge, split, compress, and encrypt PDF files directly on-device. Features high-performance parsing and rendering for fast operations without internet dependencies.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools&amp;hl=en_US" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">PDF</span>
-                                <span class="metric-label">Management</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 5 - FocusX -->
-                    <div class="project-card reveal-up" data-delay="400">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/focusx_mockup.png" alt="FocusX">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.focusx&amp;hl=en_US" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">PRODUCTIVITY</span>
-                                <span class="tag">FLUTTER</span>
-                            </div>
-                            <h3>FocusX</h3>
-                            <p>A minimalist task manager and focus tracker designed to eliminate distractions. Incorporates customizable Pomodoro timers, interactive statistics, and smart categorization to help users build consistent daily routines and track productivity over time.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.focusx&amp;hl=en_US" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">Focus</span>
-                                <span class="metric-label">Tracker</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 6 - Lightning QRScanner -->
-                    <div class="project-card reveal-up" data-delay="500">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/qrscanner_mockup.png" alt="Lightning QRScanner">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">UTILITY</span>
-                                <span class="tag">FLUTTER</span>
-                            </div>
-                            <h3>Lightning QRScanner &amp; Maker</h3>
-                            <p>A blazing-fast scanning utility supporting all major 1D and 2D barcode formats. Includes an advanced custom QR generator with color styling, business card templates, instant scan history, and batch exporting for utility and professional use.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">Instant</span>
-                                <span class="metric-label">Scan &amp; Make</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 7 - WalletX -->
-                    <div class="project-card reveal-up" data-delay="600">
-                        <div class="project-img-wrap">
-                            <img src="assets/images/walletx_mockup.png" alt="WalletX">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://play.google.com/store/apps/details?id=com.vm.expense" target="_blank" style="text-decoration: none;">
-                                        <span class="project-link-btn">View Details →</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">FINTECH</span>
-                                <span class="tag">FLUTTER</span>
-                            </div>
-                            <h3>WalletX: Money Manager</h3>
-                            <p>A feature-rich personal finance assistant with automatic SMS transaction parsing. Includes interactive charts, multi-account support, category budgets, and a premium glassmorphic UI designed to make expense tracking intuitive and beautiful.</p>
-                            <a href="https://play.google.com/store/apps/details?id=com.vm.expense" target="_blank" class="playstore-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor">
-                                    <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                                </svg>
-                                <div class="playstore-text">
-                                    <span class="playstore-sub">GET IT ON</span>
-                                    <span class="playstore-title">Google Play</span>
-                                </div>
-                            </a>
-                            <div class="project-metric">
-                                <span class="metric-value">SMS</span>
-                                <span class="metric-label">Auto Sync</span>
-                            </div>
-                        </div>
+
+        <div class="projects-grid" id="projects-grid">
+            <!-- 1. AudioConnect -->
+            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="0">
+                <div class="project-img-wrap">
+                    <img src="assets/images/audioconnect_mockup.png" alt="AudioConnect – PC Audio Bridge" loading="lazy">
+                    <span class="project-badge">&lt;50ms Latency</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
                     </div>
                 </div>
-            </div>
-            <button class="carousel-btn prev" aria-label="Previous">←</button>
-            <button class="carousel-btn next" aria-label="Next">→</button>
-            <div class="carousel-dots"></div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">UTILITY</span>
+                        <span class="tag">NETWORKING</span>
+                        <span class="tag">WI-FI</span>
+                    </div>
+                    <h3>AudioConnect – PC Audio Bridge</h3>
+                    <p>Turns your Android device into a wireless PC speaker or microphone over local Wi-Fi using custom low-latency audio streaming for gaming, calls, and media.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">&lt;50ms</span>
+                            <span class="metric-label">Sync</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.audio_connect" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. BudgetBuddy -->
+            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="60">
+                <div class="project-img-wrap">
+                    <img src="assets/images/budgetbhaiya_mockup.png" alt="BudgetBuddy: AI Budget Tracker" loading="lazy">
+                    <span class="project-badge">AI Finance</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">FINANCE</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">FLUTTER</span>
+                    </div>
+                    <h3>BudgetBuddy: AI Budget Tracker</h3>
+                    <p>AI-powered expense tracker and budget planner that helps you monitor daily spending, categorize transactions automatically, and reach savings goals effortlessly.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">AI</span>
+                            <span class="metric-label">Smart Budget</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.budgetbhaiya" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. PixClear -->
+            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="120">
+                <div class="project-img-wrap">
+                    <img src="assets/images/pixclear_mockup.png" alt="PixClear – AI Photo Enhancer" loading="lazy">
+                    <span class="project-badge">On-Device AI</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">FLUTTER</span>
+                        <span class="tag">PHOTOGRAPHY</span>
+                    </div>
+                    <h3>PixClear – AI Photo Enhancer</h3>
+                    <p>Uses on-device deep learning models to upscale, de-blur, and restore old or low-resolution photos — sharpening fine details and removing noise in seconds.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">HD</span>
+                            <span class="metric-label">Upscaling</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ai_image_enhancer" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Tile Crush (NEW) -->
+            <article class="project-card glass-card reveal-up" data-category="games" data-delay="0">
+                <div class="project-img-wrap">
+                    <img src="assets/images/tile_crush_mockup.jpg" alt="Tile Crush: Mahjong Tile Puzzle" loading="lazy">
+                    <span class="project-badge badge-new">4.8★ Rated · New</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.crush_tile" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">PUZZLE</span>
+                        <span class="tag">MAHJONG</span>
+                        <span class="tag">OFFLINE</span>
+                    </div>
+                    <h3>Tile Crush: Mahjong Tile Puzzle</h3>
+                    <p>A relaxing offline match-3 Mahjong tile puzzle with tactile animations, handcrafted boards, and zero timer pressure for pure brain-teasing fun.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">4.8★</span>
+                            <span class="metric-label">Rating</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.crush_tile" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Ludo Play (NEW) -->
+            <article class="project-card glass-card reveal-up" data-category="games" data-delay="60">
+                <div class="project-img-wrap">
+                    <img src="assets/images/ludo_play_mockup.jpg" alt="Ludo Play: Online Board Game" loading="lazy">
+                    <span class="project-badge badge-new">Multiplayer · New</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ludo" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">BOARD GAME</span>
+                        <span class="tag">MULTIPLAYER</span>
+                        <span class="tag">ONLINE</span>
+                    </div>
+                    <h3>Ludo Play: Online Board Game</h3>
+                    <p>Play classic Ludo online with friends, family, or smart AI opponents. Features real-time multiplayer rooms, smooth dice physics, and crisp modern visuals.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">Live</span>
+                            <span class="metric-label">Online &amp; AI</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ludo" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Arrow Puzzle (NEW) -->
+            <article class="project-card glass-card reveal-up" data-category="games" data-delay="120">
+                <div class="project-img-wrap">
+                    <img src="assets/images/arrow_puzzle_mockup.jpg" alt="Arrow Puzzle: Tap Away Escape" loading="lazy">
+                    <span class="project-badge badge-new">Logic Puzzle · New</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.arrowescape.arrow_puzzle" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">LOGIC</span>
+                        <span class="tag">PUZZLE</span>
+                        <span class="tag">CASUAL</span>
+                    </div>
+                    <h3>Arrow Puzzle: Tap Away Escape</h3>
+                    <p>Tap away directional arrows in the right sequence to untangle intricate mazes and escape. A minimalist logic brain teaser with progressively challenging levels.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">Logic</span>
+                            <span class="metric-label">Brain Teaser</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.arrowescape.arrow_puzzle" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. PDF Tools -->
+            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="0">
+                <div class="project-img-wrap">
+                    <img src="assets/images/pdf_tools_mockup.png" alt="PDF Tools: Merge & Split PDF" loading="lazy">
+                    <span class="project-badge">100% Offline</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">UTILITY</span>
+                        <span class="tag">FLUTTER</span>
+                        <span class="tag">OFFLINE</span>
+                    </div>
+                    <h3>PDF Tools: Merge &amp; Split PDF</h3>
+                    <p>All-in-one document utility to view, merge, split, compress, and encrypt PDF files directly on-device with fast native rendering and zero cloud dependency.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">PDF</span>
+                            <span class="metric-label">Suite</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.ultimate_pdf_tools" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. FocusX -->
+            <article class="project-card glass-card reveal-up" data-category="ai-productivity" data-delay="60">
+                <div class="project-img-wrap">
+                    <img src="assets/images/focusx_mockup.png" alt="FocusX: Habit, Task & Focus" loading="lazy">
+                    <span class="project-badge">Productivity</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.focusx" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">PRODUCTIVITY</span>
+                        <span class="tag">HABITS</span>
+                        <span class="tag">FLUTTER</span>
+                    </div>
+                    <h3>FocusX: Habit, Task &amp; Focus</h3>
+                    <p>Minimalist habit tracker, task manager, and Pomodoro focus timer with interactive analytics to eliminate distractions and build consistent daily routines.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">Deep</span>
+                            <span class="metric-label">Focus</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.focusx" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. QR Scanner -->
+            <article class="project-card glass-card reveal-up" data-category="utilities" data-delay="120">
+                <div class="project-img-wrap">
+                    <img src="assets/images/qrscanner_mockup.png" alt="QR Scanner & Barcode Reader" loading="lazy">
+                    <span class="project-badge">Instant Scan</span>
+                    <div class="project-overlay">
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" rel="noopener noreferrer" class="project-link-btn">View on Play Store ↗</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="project-tags">
+                        <span class="tag">UTILITY</span>
+                        <span class="tag">FLUTTER</span>
+                        <span class="tag">TOOLS</span>
+                    </div>
+                    <h3>QR Scanner &amp; Barcode Reader</h3>
+                    <p>Blazing-fast scanner supporting all major 1D &amp; 2D barcode formats, paired with a custom styled QR code generator, scan history, and batch export.</p>
+                    <div class="project-footer">
+                        <div class="project-metric">
+                            <span class="metric-value">Fast</span>
+                            <span class="metric-label">Scan &amp; Make</span>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.vm.qr_scanner" target="_blank" rel="noopener noreferrer" class="playstore-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="playstore-icon" fill="currentColor"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg>
+                            <div class="playstore-text">
+                                <span class="playstore-sub">GET IT ON</span>
+                                <span class="playstore-title">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
+
+        <div class="projects-cta reveal-up">
+            <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="btn-ghost magnetic">
+                Explore Full Google Play Developer Profile ↗
+            </a>
+        </div>
+    </div>
 </section>
 
 <!-- Skills Section -->
@@ -589,12 +668,12 @@
                 </div>
                 <div class="testimonial-card glass-card">
                     <div class="testimonial-stars">★★★★★</div>
-                    <p>"The WalletX app is incredibly smooth and the UI is stunning. Exactly what we envisioned and more. Highly professional work."</p>
+                    <p>"Tile Crush is super relaxing and polished! Smooth animations, no annoying timer pressure, and works great offline. Easily my favorite puzzle game."</p>
                     <div class="testimonial-author">
-                        <div class="author-avatar">AC</div>
+                        <div class="author-avatar">TC</div>
                         <div>
-                            <strong>App User</strong>
-                            <span>WalletX · Play Store Review</span>
+                            <strong>Verified Player</strong>
+                            <span>Tile Crush · 4.8★ Google Play</span>
                         </div>
                     </div>
                 </div>
@@ -605,7 +684,7 @@
                         <div class="author-avatar">TU</div>
                         <div>
                             <strong>Power User</strong>
-                            <span>AudioConnect · Play Store</span>
+                            <span>AudioConnect · Google Play</span>
                         </div>
                     </div>
                 </div>
@@ -639,14 +718,21 @@
                             <span>vajumakwana16@gmail.com</span>
                         </div>
                     </a>
-                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" class="contact-item magnetic">
+                    <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
+                        <div class="contact-icon">▶️</div>
+                        <div>
+                            <strong>Google Play</strong>
+                            <span>Published Android Apps &amp; Games</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
                         <div class="contact-icon">💼</div>
                         <div>
                             <strong>LinkedIn</strong>
                             <span>vajumakwana16</span>
                         </div>
                     </a>
-                    <a href="https://github.com/vajumakwana16" target="_blank" class="contact-item magnetic">
+                    <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer" class="contact-item magnetic">
                         <div class="contact-icon">🐙</div>
                         <div>
                             <strong>GitHub</strong>
@@ -670,6 +756,7 @@
                         <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
                     </div>
                     <button type="submit" class="btn-primary magnetic" style="width:100%">Send Message →</button>
+                    <p class="form-status" id="form-status" aria-live="polite"></p>
                 </form>
             </div>
         </div>
@@ -681,10 +768,11 @@
     <div class="container">
         <div class="footer-content">
             <div class="footer-logo"><img src="assets/images/logo.png" alt="VM Logo"></div>
-            <p>© 2025 Vaju Makwana. Crafted with ♥ and Flutter.</p>
+            <p>© <span id="year">2026</span> Vaju Makwana. Crafted with ♥ and Flutter.</p>
             <div class="footer-links">
-                <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank">LinkedIn</a>
-                <a href="https://github.com/vajumakwana16" target="_blank">GitHub</a>
+                <a href="https://play.google.com/store/apps/dev?id=5929597072015420935&hl=en_ZA" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://www.linkedin.com/in/vajumakwana16" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/vajumakwana16" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="mailto:vajumakwana16@gmail.com">Email</a>
             </div>
         </div>
