@@ -819,243 +819,6 @@
         }
 
         /* ==========================================================================
-           Interactive Experience: Live Flutter POS & Thermal Printer Playground!
-           ========================================================================== */
-        .playground-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 2rem;
-            align-items: start;
-        }
-
-        .pos-terminal {
-            padding: 2rem;
-        }
-
-        .pos-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.4rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .pos-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--orange-core);
-        }
-
-        .conn-pills {
-            display: flex;
-            gap: 6px;
-        }
-        .conn-btn {
-            padding: 4px 11px;
-            border-radius: 999px;
-            border: 1px solid var(--glass-border);
-            background: var(--pill-bg);
-            color: var(--text-muted);
-            font-size: 0.74rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .conn-btn.active {
-            background: var(--orange-gradient);
-            color: #fff;
-            border-color: transparent;
-        }
-
-        .pos-items-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.85rem;
-            margin-bottom: 1.4rem;
-        }
-
-        .pos-item-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.9rem 1rem;
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            background: var(--bg-alt);
-            color: var(--text-main);
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s ease;
-        }
-        .pos-item-btn:hover {
-            border-color: var(--orange-core);
-            transform: translateY(-2px);
-        }
-        .pos-item-btn:active {
-            transform: scale(0.97);
-        }
-        .pos-item-info strong {
-            display: block;
-            font-size: 0.92rem;
-        }
-        .pos-item-info span {
-            font-size: 0.8rem;
-            color: var(--orange-core);
-            font-weight: 700;
-        }
-        .pos-qty-badge {
-            min-width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            font-weight: 700;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gateway-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-        }
-        .gateway-label {
-            font-size: 0.83rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-        .gateway-options {
-            display: flex;
-            gap: 0.5rem;
-        }
-        .gw-pill {
-            padding: 6px 13px;
-            border-radius: 10px;
-            border: 1px solid var(--glass-border);
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .gw-pill.active {
-            border-color: var(--orange-core);
-            background: var(--tag-bg);
-            color: var(--orange-core);
-        }
-
-        .pos-checkout-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding-top: 1rem;
-            border-top: 1px solid var(--glass-border);
-        }
-        .pos-total strong {
-            display: block;
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            color: var(--text-main);
-        }
-        .pos-total span {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-        .pos-actions {
-            display: flex;
-            gap: 0.6rem;
-        }
-
-        /* Animated ESC/POS Thermal Receipt Slot */
-        .printer-housing {
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .printer-slot {
-            width: 100%;
-            height: 16px;
-            background: #18181B;
-            border-radius: 999px;
-            border: 2px solid rgba(255, 107, 0, 0.35);
-            box-shadow: inset 0 4px 8px rgba(0,0,0,0.8);
-            position: relative;
-            z-index: 2;
-        }
-        .receipt-paper-wrap {
-            width: 92%;
-            overflow: hidden;
-            margin-top: -6px;
-            padding: 0 6px 14px;
-        }
-        .receipt-paper {
-            background: var(--receipt-bg);
-            color: var(--receipt-text);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            padding: 1.35rem 1.2rem 1.5rem;
-            border-radius: 0 0 12px 12px;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
-            border: 1px solid rgba(0,0,0,0.08);
-            border-top: none;
-            transform-origin: top center;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-            position: relative;
-        }
-        .receipt-paper.printing {
-            animation: printSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes printSlide {
-            0% { transform: translateY(-100%); opacity: 0.3; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-        .receipt-header {
-            text-align: center;
-            border-bottom: 1px dashed #9CA3AF;
-            padding-bottom: 0.65rem;
-            margin-bottom: 0.65rem;
-        }
-        .receipt-header strong {
-            font-size: 0.9rem;
-            display: block;
-            letter-spacing: 1px;
-        }
-        .receipt-line {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.35rem;
-        }
-        .receipt-divider {
-            border-top: 1px dashed #9CA3AF;
-            margin: 0.65rem 0;
-        }
-        .receipt-badge-paid {
-            margin-top: 0.75rem;
-            text-align: center;
-            padding: 4px 8px;
-            border: 1.5px solid #16A34A;
-            color: #16A34A;
-            font-weight: 700;
-            border-radius: 6px;
-            font-size: 0.74rem;
-        }
-
-        /* ==========================================================================
            2. About Section
            ========================================================================== */
         .about-grid {
@@ -1823,7 +1586,7 @@
             }
             .hero-sub { margin-left: auto; margin-right: auto; }
             .hero-cta, .hero-stats { justify-content: center; }
-            .playground-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
             .skills-grid, .projects-grid, .collab-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
@@ -1836,7 +1599,7 @@
 
         @media (max-width: 620px) {
             .portrait-frame { width: 295px; height: 375px; }
-            .skills-grid, .projects-grid, .collab-cards, .pos-items-grid { grid-template-columns: 1fr; }
+            .skills-grid, .projects-grid, .collab-cards { grid-template-columns: 1fr; }
             .hero-stat-divider { display: none; }
             .collab-shell { padding: 2rem 1.25rem; }
             .timeline::before { left: 14px; }
@@ -1870,7 +1633,6 @@
 
     <ul class="nav-links" id="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#playground" class="nav-link">Live POS</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -1895,7 +1657,6 @@
 <div class="mobile-menu" id="mobile-menu">
     <ul>
         <li><a href="#home" class="mobile-link">Home</a></li>
-        <li><a href="#playground" class="mobile-link">Interactive POS</a></li>
         <li><a href="#about" class="mobile-link">About</a></li>
         <li><a href="#skills" class="mobile-link">Skills</a></li>
         <li><a href="#experience" class="mobile-link">Experience</a></li>
@@ -1998,118 +1759,9 @@
     </section>
 
     <!-- ==========================================================================
-         Interactive Showcase: Live POS, Payment & Thermal Printer Simulator
-         ========================================================================== -->
-    <section class="section section-alt" id="playground">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">INTERACTIVE DEMO</span>
-                <h2 class="section-title">Experience my <span class="gradient-text">POS &amp; Printer</span> stack live</h2>
-                <p class="section-desc">Tap items to build an order, switch connectivity (USB / Wi-Fi / Bluetooth) &amp; gateway (Razorpay / Paytm), and print an ESC/POS receipt right here!</p>
-            </div>
-
-            <div class="playground-grid">
-                <!-- Interactive POS Terminal -->
-                <div class="spotlight-card pos-terminal reveal">
-                    <div class="pos-top-bar">
-                        <div class="pos-status">
-                            <span class="pulse-dot"></span>
-                            <span id="printer-conn-status">ESC/POS Printer Ready · Bluetooth</span>
-                        </div>
-                        <div class="conn-pills" role="group" aria-label="Printer connection mode">
-                            <button type="button" class="conn-btn active" data-conn="Bluetooth">Bluetooth</button>
-                            <button type="button" class="conn-btn" data-conn="Wi-Fi / LAN">Wi-Fi / LAN</button>
-                            <button type="button" class="conn-btn" data-conn="USB OTG">USB</button>
-                        </div>
-                    </div>
-
-                    <div class="pos-items-grid" id="pos-items">
-                        <button type="button" class="pos-item-btn" data-id="chai" data-name="Masala Chai" data-price="40">
-                            <div class="pos-item-info">
-                                <strong>☕ Masala Chai</strong>
-                                <span>₹40</span>
-                            </div>
-                            <span class="pos-qty-badge" id="qty-chai">1</span>
-                        </button>
-                        <button type="button" class="pos-item-btn" data-id="wrap" data-name="Paneer Tikka Wrap" data-price="180">
-                            <div class="pos-item-info">
-                                <strong>🌯 Paneer Tikka Wrap</strong>
-                                <span>₹180</span>
-                            </div>
-                            <span class="pos-qty-badge" id="qty-wrap">1</span>
-                        </button>
-                        <button type="button" class="pos-item-btn" data-id="brew" data-name="Iced Cold Brew" data-price="150">
-                            <div class="pos-item-info">
-                                <strong>🧊 Iced Cold Brew</strong>
-                                <span>₹150</span>
-                            </div>
-                            <span class="pos-qty-badge" id="qty-brew">0</span>
-                        </button>
-                        <button type="button" class="pos-item-btn" data-id="pizza" data-name="Woodfire Pizza" data-price="320">
-                            <div class="pos-item-info">
-                                <strong>🍕 Woodfire Pizza</strong>
-                                <span>₹320</span>
-                            </div>
-                            <span class="pos-qty-badge" id="qty-pizza">0</span>
-                        </button>
-                    </div>
-
-                    <div class="gateway-row">
-                        <span class="gateway-label">Payment Gateway SDK:</span>
-                        <div class="gateway-options" role="group" aria-label="Select payment gateway">
-                            <button type="button" class="gw-pill active" data-gw="Razorpay">Razorpay</button>
-                            <button type="button" class="gw-pill" data-gw="Paytm">Paytm</button>
-                        </div>
-                    </div>
-
-                    <div class="pos-checkout-bar">
-                        <div class="pos-total">
-                            <strong id="pos-total-display">₹220</strong>
-                            <span>Tap items above to update cart</span>
-                        </div>
-                        <div class="pos-actions">
-                            <button type="button" class="btn-ghost" id="pos-reset-btn" style="padding: 0.7rem 1.15rem; font-size: 0.85rem;">Clear</button>
-                            <button type="button" class="btn-primary magnetic" id="pos-print-btn" style="padding: 0.72rem 1.35rem; font-size: 0.88rem;">
-                                Pay &amp; Print Receipt 🖨️
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Virtual Thermal Printer Output -->
-                <div class="spotlight-card printer-housing reveal">
-                    <div class="printer-slot" aria-hidden="true"></div>
-                    <div class="receipt-paper-wrap">
-                        <div class="receipt-paper" id="receipt-paper" aria-live="polite">
-                            <div class="receipt-header">
-                                <strong>FLUTTER POS DEMO</strong>
-                                <span>Jamnagar, Gujarat · ESC/POS 80mm</span>
-                            </div>
-                            <div id="receipt-items">
-                                <div class="receipt-line"><span>1x Masala Chai</span><span>₹40</span></div>
-                                <div class="receipt-line"><span>1x Paneer Tikka Wrap</span><span>₹180</span></div>
-                            </div>
-                            <div class="receipt-divider"></div>
-                            <div class="receipt-line" style="font-weight: 700; font-size: 0.86rem;">
-                                <span>TOTAL PAID</span>
-                                <span id="receipt-total">₹220</span>
-                            </div>
-                            <div class="receipt-line" style="font-size: 0.72rem; color: #6B7280;">
-                                <span id="receipt-meta-gw">Via Razorpay</span>
-                                <span id="receipt-meta-conn">Bluetooth</span>
-                            </div>
-                            <div class="receipt-badge-paid" id="receipt-status">✓ VERIFIED &amp; PRINTED</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
          2. About Section
          ========================================================================== -->
-    <section class="section" id="about">
+    <section class="section section-alt" id="about">
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-label">ABOUT ME</span>
@@ -2316,7 +1968,7 @@
                         <ul class="timeline-points">
                             <li>Shipped <strong>5+ production Flutter apps</strong> for retail and finance clients serving <strong>10,000+ users</strong>.</li>
                             <li>Reduced crashes by <strong>40%</strong> and improved performance by <strong>30%</strong> through refactoring, widget optimization, and lazy loading.</li>
-                            <li>Integrated thermal printers (<strong>USB / WiFi / Bluetooth</strong>) for POS systems.</li>
+                            <li>Worked on production <strong>POS systems</strong> — integrating thermal printers (<strong>USB / WiFi / Bluetooth</strong>) for real-time retail &amp; restaurant billing.</li>
                             <li>Implemented <strong>Razorpay</strong> and <strong>Paytm</strong> payment gateways.</li>
                             <li>Built reusable UI components that cut development time by <strong>25%</strong>.</li>
                         </ul>
@@ -3137,103 +2789,7 @@
             window.addEventListener('resize', () => { resizeCanvas(); seedParticles(); });
         }
 
-        // 8. Interactive Live POS & Thermal Receipt Printer Simulator!
-        const cart = {
-            chai: { name: 'Masala Chai', price: 40, qty: 1 },
-            wrap: { name: 'Paneer Tikka Wrap', price: 180, qty: 1 },
-            brew: { name: 'Iced Cold Brew', price: 150, qty: 0 },
-            pizza: { name: 'Woodfire Pizza', price: 320, qty: 0 }
-        };
-        let activeConn = 'Bluetooth';
-        let activeGw = 'Razorpay';
-
-        const totalDisplay = document.getElementById('pos-total-display');
-        const receiptItemsEl = document.getElementById('receipt-items');
-        const receiptTotalEl = document.getElementById('receipt-total');
-        const receiptGwEl = document.getElementById('receipt-meta-gw');
-        const receiptConnEl = document.getElementById('receipt-meta-conn');
-        const receiptPaper = document.getElementById('receipt-paper');
-        const receiptStatus = document.getElementById('receipt-status');
-        const connStatus = document.getElementById('printer-conn-status');
-
-        function renderPosState(animatePrint) {
-            let total = 0;
-            let linesHtml = '';
-            Object.keys(cart).forEach((id) => {
-                const item = cart[id];
-                const badge = document.getElementById('qty-' + id);
-                if (badge) badge.textContent = String(item.qty);
-                if (item.qty > 0) {
-                    const sub = item.qty * item.price;
-                    total += sub;
-                    linesHtml += `<div class="receipt-line"><span>${item.qty}x ${item.name}</span><span>₹${sub}</span></div>`;
-                }
-            });
-
-            if (!linesHtml) {
-                linesHtml = '<div class="receipt-line"><span>Cart empty — tap an item!</span><span>₹0</span></div>';
-            }
-
-            if (totalDisplay) totalDisplay.textContent = '₹' + total;
-            if (receiptItemsEl) receiptItemsEl.innerHTML = linesHtml;
-            if (receiptTotalEl) receiptTotalEl.textContent = '₹' + total;
-            if (receiptGwEl) receiptGwEl.textContent = 'Via ' + activeGw;
-            if (receiptConnEl) receiptConnEl.textContent = activeConn;
-            if (connStatus) connStatus.textContent = 'ESC/POS Printer Ready · ' + activeConn;
-
-            if (animatePrint && receiptPaper) {
-                receiptPaper.classList.remove('printing');
-                void receiptPaper.offsetWidth;
-                receiptPaper.classList.add('printing');
-                if (receiptStatus) {
-                    const orderNo = Math.floor(1000 + Math.random() * 9000);
-                    receiptStatus.textContent = `✓ PAID (${activeGw.toUpperCase()}) · #${orderNo}`;
-                }
-            }
-        }
-
-        document.querySelectorAll('.pos-item-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const id = btn.getAttribute('data-id');
-                if (cart[id]) {
-                    cart[id].qty += 1;
-                    renderPosState(false);
-                }
-            });
-        });
-
-        document.querySelectorAll('.conn-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.conn-btn').forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeConn = btn.getAttribute('data-conn') || 'Bluetooth';
-                renderPosState(false);
-            });
-        });
-
-        document.querySelectorAll('.gw-pill').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.gw-pill').forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeGw = btn.getAttribute('data-gw') || 'Razorpay';
-                renderPosState(false);
-            });
-        });
-
-        document.getElementById('pos-reset-btn')?.addEventListener('click', () => {
-            Object.keys(cart).forEach((k) => { cart[k].qty = 0; });
-            renderPosState(false);
-        });
-
-        document.getElementById('pos-print-btn')?.addEventListener('click', () => {
-            const hasItems = Object.values(cart).some((i) => i.qty > 0);
-            if (!hasItems) {
-                cart.chai.qty = 1;
-            }
-            renderPosState(true);
-        });
-
-        // 9. Projects Category Filter
+        // 8. Projects Category Filter
         const filterBtns = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('#projects-grid .project-card');
 
